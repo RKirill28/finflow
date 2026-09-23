@@ -1,0 +1,150 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|c:\\users\\pavlo\\riderprojects\\finflow\\infra\\context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|solutionrelative:infra\\context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|c:\\users\\pavlo\\riderprojects\\finflow\\finflow.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|solutionrelative:finflow.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|c:\\users\\pavlo\\riderprojects\\finflow\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|solutionrelative:mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|c:\\users\\pavlo\\riderprojects\\finflow\\financeapp_requirements.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview",
+      "RelativeMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|solutionrelative:financeapp_requirements.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|c:\\users\\pavlo\\riderprojects\\finflow\\financeapp_requirements.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|solutionrelative:financeapp_requirements.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|c:\\users\\pavlo\\riderprojects\\finflow\\viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|solutionrelative:viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|c:\\users\\pavlo\\riderprojects\\finflow\\views\\homeview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|solutionrelative:views\\homeview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|c:\\users\\pavlo\\riderprojects\\finflow\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39000034-7D93-4B51-881D-EB0FAFA963B6}|FinFlow.csproj|solutionrelative:mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Context.cs",
+              "DocumentMoniker": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\Infra\\Context.cs",
+              "RelativeDocumentMoniker": "Infra\\Context.cs",
+              "ToolTip": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\Infra\\Context.cs",
+              "RelativeToolTip": "Infra\\Context.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-22T06:37:57.239Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FinFlow",
+              "DocumentMoniker": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\FinFlow.csproj",
+              "RelativeDocumentMoniker": "FinFlow.csproj",
+              "ToolTip": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\FinFlow.csproj",
+              "RelativeToolTip": "FinFlow.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-09-22T06:36:05.353Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FinanceApp_Requirements.md [\u041F\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043B\u044C\u043D\u0430\u044F \u0432\u0435\u0440\u0441\u0438\u044F]",
+              "DocumentMoniker": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\FinanceApp_Requirements.md",
+              "RelativeDocumentMoniker": "FinanceApp_Requirements.md",
+              "ToolTip": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\FinanceApp_Requirements.md [\u041F\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043B\u044C\u043D\u0430\u044F \u0432\u0435\u0440\u0441\u0438\u044F]",
+              "RelativeToolTip": "FinanceApp_Requirements.md [\u041F\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043B\u044C\u043D\u0430\u044F \u0432\u0435\u0440\u0441\u0438\u044F]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-09-22T05:08:48.928Z",
+              "EditorCaption": " [\u041F\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043B\u044C\u043D\u0430\u044F \u0432\u0435\u0440\u0441\u0438\u044F]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FinanceApp_Requirements.md",
+              "DocumentMoniker": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\FinanceApp_Requirements.md",
+              "RelativeDocumentMoniker": "FinanceApp_Requirements.md",
+              "ToolTip": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\FinanceApp_Requirements.md",
+              "RelativeToolTip": "FinanceApp_Requirements.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-09-22T05:08:45.551Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "HomeViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\ViewModels\\HomeViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\HomeViewModel.cs",
+              "ToolTip": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\ViewModels\\HomeViewModel.cs",
+              "RelativeToolTip": "ViewModels\\HomeViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-22T04:59:23.868Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "HomeView.xaml",
+              "DocumentMoniker": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\Views\\HomeView.xaml",
+              "RelativeDocumentMoniker": "Views\\HomeView.xaml",
+              "ToolTip": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\Views\\HomeView.xaml",
+              "RelativeToolTip": "Views\\HomeView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-09-22T04:59:34.69Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\MainWindow.xaml.cs",
+              "RelativeToolTip": "MainWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-10T10:21:34.334Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "MainWindow.xaml",
+              "ToolTip": "C:\\Users\\pavlo\\RiderProjects\\FinFlow\\MainWindow.xaml",
+              "RelativeToolTip": "MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-09-10T10:20:35.934Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

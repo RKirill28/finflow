@@ -1,0 +1,15 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace FinFlow.Domain.Models;
+
+public class Account
+{
+    public int Id { get; set; }
+    
+    [MaxLength(30)]
+    public string Name { get; set; }
+    
+    public decimal Balance { get; set; }
+    public string? Photo { get; set; }
+    public AccountType Type { get; set; }
+}

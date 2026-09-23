@@ -1,0 +1,232 @@
+﻿<Window x:Class="FinFlow.UI.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FinFlow.UI.Views"
+        xmlns:vm="clr-namespace:FinFlow.UI.ViewModels"
+        xmlns:controls="clr-namespace:FinFlow.UI.Controls"
+        xmlns:models="clr-namespace:FinFlow.Domain.Models"
+        xmlns:views="clr-namespace:FinFlow.UI.Views"
+        xmlns:emoji="clr-namespace:Emoji.Wpf;assembly=Emoji.Wpf"
+        mc:Ignorable="d"
+        Title="Finance Flow" Height="500" Width="900" FontFamily="Segoe UI" Background="#e6e6e6" Foreground="#1E2022">
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+    
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+            <views:HomeView />
+        </DataTemplate> 
+        
+        <DataTemplate DataType="{x:Type vm:TransactionsViewModel}">
+            <views:TransactionsView />
+        </DataTemplate> 
+    </Window.Resources>
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /> <!-- Хедер берет столько, сколько нужно -->
+            <RowDefinition Height="*" />    <!-- Остальное место занимает контент -->
+        </Grid.RowDefinitions>
+        
+        <!--Header-->
+        <Grid Grid.Column="0" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Top">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                <emoji:TextBlock Name="logoText" Text="💰FinFlow"
+                                 VerticalAlignment="Center" HorizontalAlignment="Left"
+                                 FontWeight="Black" FontSize="25"
+                                 Grid.Row="0" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15 0 0 0">
+                    <Path
+                        Data="M14 9h8v6h-8z M20 3H5C3.346 3 2 4.346 2 6v12c0 1.654 1.346 3 3 3h15c1.103 0 2-.897 2-2v-2h-8c-1.103 0-2-.897-2-2V9c0-1.103.897-2 2-2h8V5c0-1.103-.897-2-2-2z" 
+                        Fill="#1E2022" VerticalAlignment="Center"
+                        Margin="0 0 5 0"></Path>
+                    <TextBlock Text="Общий баланс: 90 000 ₽"
+                               FontSize="25"
+                               FontWeight="800"
+                               VerticalAlignment="Center"
+                    />
+                </StackPanel>
+            </StackPanel>
+            
+                       
+            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                <controls:IconButton 
+                    HorizontalAlignment="Right"
+                    Background="#fff"
+                    IconSize="20"
+                    IconMargin="0,0,0,0"
+                    Margin="0, 0, 10, 0"
+                    IconData="M12 11.807A9.002 9.002 0 0 1 10.049 2a9.942 9.942 0 0 0-5.12 2.735c-3.905 3.905-3.905 10.237 0 14.142 3.906 3.906 10.237 3.905 14.143 0a9.946 9.946 0 0 0 2.735-5.119A9.003 9.003 0 0 1 12 11.807z" />
+            
+                <controls:IconButton 
+                    HorizontalAlignment="Right"
+                    Background="#fff"
+                    IconSize="20"
+                    IconMargin="0,0,0,0"
+                    Margin="0, 0, 10, 0"
+                    IconData="m2.344 15.271 2 3.46a1 1 0 0 0 1.366.365l1.396-.806c.58.457 1.221.832 1.895 1.112V21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1.598a8.094 8.094 0 0 0 1.895-1.112l1.396.806c.477.275 1.091.11 1.366-.365l2-3.46a1.004 1.004 0 0 0-.365-1.366l-1.372-.793a7.683 7.683 0 0 0-.002-2.224l1.372-.793c.476-.275.641-.89.365-1.366l-2-3.46a1 1 0 0 0-1.366-.365l-1.396.806A8.034 8.034 0 0 0 15 4.598V3a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v1.598A8.094 8.094 0 0 0 7.105 5.71L5.71 4.904a.999.999 0 0 0-1.366.365l-2 3.46a1.004 1.004 0 0 0 .365 1.366l1.372.793a7.683 7.683 0 0 0 0 2.224l-1.372.793c-.476.275-.641.89-.365 1.366zM12 8c2.206 0 4 1.794 4 4s-1.794 4-4 4-4-1.794-4-4 1.794-4 4-4z" />
+        
+                <controls:IconButton 
+                    HorizontalAlignment="Right"
+                    FontWeight="Light"
+                    Background="#fff"
+                    IconSize="20"
+                    IconMargin="0,0,0,0"
+                    IconData="M7.5 6.5C7.5 8.981 9.519 11 12 11s4.5-2.019 4.5-4.5S14.481 2 12 2 7.5 4.019 7.5 6.5zM20 21h1v-1c0-3.859-3.141-7-7-7h-4c-3.86 0-7 3.141-7 7v1h17z" />
+                
+            </StackPanel>
+        </Grid>
+        
+        <Grid Grid.Row="1" Margin="0 10 0 0 ">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid HorizontalAlignment="Left" Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+               
+                <!--Menu--> 
+               <Grid Grid.Row="1"
+                      VerticalAlignment="Top"
+                      HorizontalAlignment="Stretch"
+                      Width="130">
+                   <Grid.RowDefinitions>
+                       <RowDefinition />
+                       <RowDefinition />
+                       <RowDefinition />
+                       <RowDefinition />
+                       <RowDefinition />
+                   </Grid.RowDefinitions>
+                   <Grid.ColumnDefinitions>
+                       <ColumnDefinition Width="*" />
+                   </Grid.ColumnDefinitions>
+                   
+                   <controls:IconButton 
+                       Grid.Row="0"
+                       HorizontalAlignment="Stretch"
+                       FontWeight="Light"
+                       Content="Главная"
+                       Command="{Binding SelectTabCommand}"
+                       CommandParameter="{x:Static models:NavigationTab.Home}"
+                       Margin="0, 0, 0, 10"
+                       IconSize="20"
+                       HorizontalContentAlignment="Left"
+                       IconMargin="0,0,8,0"
+                       IconData="m21.743 12.331-9-10c-.379-.422-1.107-.422-1.486 0l-9 10a.998.998 0 0 0-.17 1.076c.16.361.518.593.913.593h2v7a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-4h4v4a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-7h2a.998.998 0 0 0 .743-1.669z">
+                       <controls:IconButton.Style>
+                           <Style TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource {x:Type controls:IconButton}}">
+                                  <Style.Triggers>
+                                      <DataTrigger Binding="{Binding ActiveTab}" Value="{x:Static models:NavigationTab.Home}">
+                                          <Setter Property="IsActive" Value="True" />
+                                      </DataTrigger>
+                                  </Style.Triggers>
+                           </Style>
+                       </controls:IconButton.Style>
+                   </controls:IconButton>
+                   
+                   <controls:IconButton 
+                       Grid.Row="1"
+                       HorizontalAlignment="Stretch"
+                       FontWeight="Light"
+                       Content="Транзакции"
+                       Command="{Binding SelectTabCommand}"
+                       CommandParameter="{x:Static models:NavigationTab.Transactions}"
+                       Margin="0, 0, 0, 10"
+                       IconSize="20"
+                       IconMargin="0,0,8,0"
+                       HorizontalContentAlignment="Left"
+                       IconData="M4 6h2v2H4zm0 5h2v2H4zm0 5h2v2H4zm16-8V6H8.023v2H18.8zM8 11h12v2H8zm0 5h12v2H8z">
+                       
+                       <controls:IconButton.Style>
+                           <Style TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource {x:Type controls:IconButton}}">
+                               <Style.Triggers>
+                                   <DataTrigger Binding="{Binding ActiveTab}" Value="{x:Static models:NavigationTab.Transactions}">
+                                       <Setter Property="IsActive" Value="True" />
+                                   </DataTrigger>
+                               </Style.Triggers>
+                           </Style>
+                       </controls:IconButton.Style>
+                   </controls:IconButton>
+                   
+                   <controls:IconButton 
+                       Grid.Row="2"
+                       HorizontalAlignment="Stretch"
+                       FontWeight="Light"
+                       Content="Аналитика"
+                       Command="{Binding SelectTabCommand}"
+                       CommandParameter="{x:Static models:NavigationTab.Analytics}"
+                       Margin="0, 0, 0, 10"
+                       HorizontalContentAlignment="Left"
+                       IconSize="20"
+                       IconMargin="0,0,8,0"
+                       IconData="M6 21H3a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1zm7 0h-3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1zm7 0h-3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1z">
+                       <controls:IconButton.Style>
+                           <Style TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource {x:Type controls:IconButton}}">
+                               <Style.Triggers>
+                                   <DataTrigger Binding="{Binding ActiveTab}" Value="{x:Static models:NavigationTab.Analytics}">
+                                       <Setter Property="IsActive" Value="True" />
+                                   </DataTrigger>
+                               </Style.Triggers>
+                           </Style>
+                       </controls:IconButton.Style>
+                   </controls:IconButton>
+                   
+                   <controls:IconButton 
+                       Grid.Row="3"
+                       HorizontalAlignment="Stretch"
+                       FontWeight="Light"
+                       Content="Бюджет"
+                       Command="{Binding SelectTabCommand}"
+                       CommandParameter="{x:Static models:NavigationTab.Budget}"
+                       Margin="0, 0, 0, 10"
+                       HorizontalContentAlignment="Left"
+                       IconSize="20"
+                       IconMargin="0,0,8,0"
+                       IconData="M20 3H5C3.346 3 2 4.346 2 6v12c0 1.654 1.346 3 3 3h15c1.103 0 2-.897 2-2v-2h-8c-1.103 0-2-.897-2-2V9c0-1.103.897-2 2-2h8V5c0-1.103-.897-2-2-2z M14 9h8v6h-8z">
+                       <controls:IconButton.Style>
+                           <Style TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource {x:Type controls:IconButton}}">
+                               <Style.Triggers>
+                                   <DataTrigger Binding="{Binding ActiveTab}" Value="{x:Static models:NavigationTab.Budget}">
+                                       <Setter Property="IsActive" Value="True" />
+                                   </DataTrigger>
+                               </Style.Triggers>
+                           </Style>
+                       </controls:IconButton.Style>
+                   </controls:IconButton>
+                   
+                   <controls:IconButton 
+                       Grid.Row="4"
+                       HorizontalAlignment="Stretch"
+                       FontWeight="Light"
+                       Content="Настройки"
+                       Command="{Binding SelectTabCommand}"
+                       CommandParameter="{x:Static models:NavigationTab.Settings}"
+                       Margin="0, 0, 0, 10"
+                       HorizontalContentAlignment="Left"
+                       IconSize="20"
+                       IconMargin="0,0,8,0"
+                       IconData="m2.344 15.271 2 3.46a1 1 0 0 0 1.366.365l1.396-.806c.58.457 1.221.832 1.895 1.112V21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1.598a8.094 8.094 0 0 0 1.895-1.112l1.396.806c.477.275 1.091.11 1.366-.365l2-3.46a1.004 1.004 0 0 0-.365-1.366l-1.372-.793a7.683 7.683 0 0 0-.002-2.224l1.372-.793c.476-.275.641-.89.365-1.366l-2-3.46a1 1 0 0 0-1.366-.365l-1.396.806A8.034 8.034 0 0 0 15 4.598V3a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v1.598A8.094 8.094 0 0 0 7.105 5.71L5.71 4.904a.999.999 0 0 0-1.366.365l-2 3.46a1.004 1.004 0 0 0 .365 1.366l1.372.793a7.683 7.683 0 0 0 0 2.224l-1.372.793c-.476.275-.641.89-.365 1.366zM12 8c2.206 0 4 1.794 4 4s-1.794 4-4 4-4-1.794-4-4 1.794-4 4-4z">
+                       <controls:IconButton.Style>
+                           <Style TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource {x:Type controls:IconButton}}">
+                               <Style.Triggers>
+                                   <DataTrigger Binding="{Binding ActiveTab}" Value="{x:Static models:NavigationTab.Settings}">
+                                       <Setter Property="IsActive" Value="True" />
+                                   </DataTrigger>
+                               </Style.Triggers>
+                           </Style>
+                       </controls:IconButton.Style>
+                   </controls:IconButton>
+               </Grid>
+            </Grid>
+            
+            <!--Page contnet-->
+            <ContentControl Grid.Column="1" Margin="10 0 0 0" Content="{Binding CurrentView}"  />
+                
+        </Grid>
+    </Grid>
+</Window>
