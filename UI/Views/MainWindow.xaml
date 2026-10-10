@@ -9,12 +9,16 @@
         xmlns:models="clr-namespace:FinFlow.Domain.Models"
         xmlns:views="clr-namespace:FinFlow.UI.Views"
         xmlns:emoji="clr-namespace:Emoji.Wpf;assembly=Emoji.Wpf"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         mc:Ignorable="d"
-        Title="Finance Flow" Height="500" Width="900" FontFamily="Segoe UI" Background="#e6e6e6" Foreground="#1E2022">
-    <Window.DataContext>
-        <vm:MainViewModel />
-    </Window.DataContext>
-    
+        Title="Finance Flow" Height="500" Width="900" FontFamily="Segoe UI" Background="#e6e6e6" Foreground="#1E2022"
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel, IsDesignTimeCreatable=False}"
+        ResizeMode="NoResize">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding InitializeCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
     <Window.Resources>
         <DataTemplate DataType="{x:Type vm:HomeViewModel}">
             <views:HomeView />
@@ -43,7 +47,7 @@
                         Data="M14 9h8v6h-8z M20 3H5C3.346 3 2 4.346 2 6v12c0 1.654 1.346 3 3 3h15c1.103 0 2-.897 2-2v-2h-8c-1.103 0-2-.897-2-2V9c0-1.103.897-2 2-2h8V5c0-1.103-.897-2-2-2z" 
                         Fill="#1E2022" VerticalAlignment="Center"
                         Margin="0 0 5 0"></Path>
-                    <TextBlock Text="Общий баланс: 90 000 ₽"
+                    <TextBlock Text="{Binding TotalBalance, StringFormat='Общий баланс: {0:N2} ₽'}"
                                FontSize="25"
                                FontWeight="800"
                                VerticalAlignment="Center"
@@ -111,8 +115,8 @@
                        HorizontalAlignment="Stretch"
                        FontWeight="Light"
                        Content="Главная"
-                       Command="{Binding SelectTabCommand}"
-                       CommandParameter="{x:Static models:NavigationTab.Home}"
+                       Command="{Binding NavigateCommand}"
+                       CommandParameter="{x:Type vm:HomeViewModel}"
                        Margin="0, 0, 0, 10"
                        IconSize="20"
                        HorizontalContentAlignment="Left"
@@ -121,7 +125,7 @@
                        <controls:IconButton.Style>
                            <Style TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource {x:Type controls:IconButton}}">
                                   <Style.Triggers>
-                                      <DataTrigger Binding="{Binding ActiveTab}" Value="{x:Static models:NavigationTab.Home}">
+                                      <DataTrigger Binding="{Binding Navigation.CurrentViewType}" Value="{x:Type vm:HomeViewModel}">
                                           <Setter Property="IsActive" Value="True" />
                                       </DataTrigger>
                                   </Style.Triggers>
@@ -134,8 +138,8 @@
                        HorizontalAlignment="Stretch"
                        FontWeight="Light"
                        Content="Транзакции"
-                       Command="{Binding SelectTabCommand}"
-                       CommandParameter="{x:Static models:NavigationTab.Transactions}"
+                       Command="{Binding NavigateCommand}"
+                       CommandParameter="{x:Type vm:TransactionsViewModel}"
                        Margin="0, 0, 0, 10"
                        IconSize="20"
                        IconMargin="0,0,8,0"
@@ -145,7 +149,7 @@
                        <controls:IconButton.Style>
                            <Style TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource {x:Type controls:IconButton}}">
                                <Style.Triggers>
-                                   <DataTrigger Binding="{Binding ActiveTab}" Value="{x:Static models:NavigationTab.Transactions}">
+                                   <DataTrigger Binding="{Binding Navigation.CurrentViewType}" Value="{x:Type vm:TransactionsViewModel}">
                                        <Setter Property="IsActive" Value="True" />
                                    </DataTrigger>
                                </Style.Triggers>
@@ -158,8 +162,7 @@
                        HorizontalAlignment="Stretch"
                        FontWeight="Light"
                        Content="Аналитика"
-                       Command="{Binding SelectTabCommand}"
-                       CommandParameter="{x:Static models:NavigationTab.Analytics}"
+                       Command="{Binding SelectHomeViewCommand}"
                        Margin="0, 0, 0, 10"
                        HorizontalContentAlignment="Left"
                        IconSize="20"
@@ -181,8 +184,7 @@
                        HorizontalAlignment="Stretch"
                        FontWeight="Light"
                        Content="Бюджет"
-                       Command="{Binding SelectTabCommand}"
-                       CommandParameter="{x:Static models:NavigationTab.Budget}"
+                       Command="{Binding SelectHomeViewCommand}"
                        Margin="0, 0, 0, 10"
                        HorizontalContentAlignment="Left"
                        IconSize="20"
@@ -204,8 +206,7 @@
                        HorizontalAlignment="Stretch"
                        FontWeight="Light"
                        Content="Настройки"
-                       Command="{Binding SelectTabCommand}"
-                       CommandParameter="{x:Static models:NavigationTab.Settings}"
+                       Command="{Binding SelectHomeViewCommand}"
                        Margin="0, 0, 0, 10"
                        HorizontalContentAlignment="Left"
                        IconSize="20"
@@ -225,7 +226,7 @@
             </Grid>
             
             <!--Page contnet-->
-            <ContentControl Grid.Column="1" Margin="10 0 0 0" Content="{Binding CurrentView}"  />
+            <ContentControl Grid.Column="1" Margin="10 0 0 0" Content="{Binding Navigation.CurrentView}"  />
                 
         </Grid>
     </Grid>

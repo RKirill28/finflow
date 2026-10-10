@@ -22,7 +22,7 @@ namespace FinFlow.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("FinFlow.Models.Account", b =>
+            modelBuilder.Entity("FinFlow.Domain.Models.Account", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -32,6 +32,12 @@ namespace FinFlow.Migrations
 
                     b.Property<decimal>("Balance")
                         .HasColumnType("numeric");
+
+                    b.Property<int>("CardTypeId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsPersonal")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -46,10 +52,29 @@ namespace FinFlow.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CardTypeId");
+
                     b.ToTable("Accounts");
                 });
 
-            modelBuilder.Entity("FinFlow.Models.Category", b =>
+            modelBuilder.Entity("FinFlow.Domain.Models.CardType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CardTypes");
+                });
+
+            modelBuilder.Entity("FinFlow.Domain.Models.Category", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -78,7 +103,7 @@ namespace FinFlow.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("FinFlow.Models.Tag", b =>
+            modelBuilder.Entity("FinFlow.Domain.Models.Tag", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -93,10 +118,10 @@ namespace FinFlow.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Tag");
+                    b.ToTable("Tags");
                 });
 
-            modelBuilder.Entity("FinFlow.Models.Transaction", b =>
+            modelBuilder.Entity("FinFlow.Domain.Models.Transaction", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -136,7 +161,7 @@ namespace FinFlow.Migrations
                     b.ToTable("Transactions");
                 });
 
-            modelBuilder.Entity("FinFlow.Models.TransactionTag", b =>
+            modelBuilder.Entity("FinFlow.Domain.Models.TransactionTag", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -145,9 +170,6 @@ namespace FinFlow.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("TagId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("TagsId")
                         .HasColumnType("integer");
 
                     b.Property<int>("TransactionId")
@@ -165,21 +187,32 @@ namespace FinFlow.Migrations
                     b.ToTable("TransactionTags");
                 });
 
-            modelBuilder.Entity("FinFlow.Models.Transaction", b =>
+            modelBuilder.Entity("FinFlow.Domain.Models.Account", b =>
                 {
-                    b.HasOne("FinFlow.Models.Category", "Category")
+                    b.HasOne("FinFlow.Domain.Models.CardType", "CardType")
+                        .WithMany()
+                        .HasForeignKey("CardTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CardType");
+                });
+
+            modelBuilder.Entity("FinFlow.Domain.Models.Transaction", b =>
+                {
+                    b.HasOne("FinFlow.Domain.Models.Category", "Category")
                         .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("FinFlow.Models.Account", "SourceAccount")
+                    b.HasOne("FinFlow.Domain.Models.Account", "SourceAccount")
                         .WithMany()
                         .HasForeignKey("SourceAccountId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("FinFlow.Models.Account", "TargetAccount")
+                    b.HasOne("FinFlow.Domain.Models.Account", "TargetAccount")
                         .WithMany()
                         .HasForeignKey("TargetAccountId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -192,15 +225,15 @@ namespace FinFlow.Migrations
                     b.Navigation("TargetAccount");
                 });
 
-            modelBuilder.Entity("FinFlow.Models.TransactionTag", b =>
+            modelBuilder.Entity("FinFlow.Domain.Models.TransactionTag", b =>
                 {
-                    b.HasOne("FinFlow.Models.Tag", "Tag")
+                    b.HasOne("FinFlow.Domain.Models.Tag", "Tag")
                         .WithMany("TransactionTags")
                         .HasForeignKey("TagId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("FinFlow.Models.Transaction", "Transaction")
+                    b.HasOne("FinFlow.Domain.Models.Transaction", "Transaction")
                         .WithMany("TransactionTags")
                         .HasForeignKey("TransactionId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -211,12 +244,12 @@ namespace FinFlow.Migrations
                     b.Navigation("Transaction");
                 });
 
-            modelBuilder.Entity("FinFlow.Models.Tag", b =>
+            modelBuilder.Entity("FinFlow.Domain.Models.Tag", b =>
                 {
                     b.Navigation("TransactionTags");
                 });
 
-            modelBuilder.Entity("FinFlow.Models.Transaction", b =>
+            modelBuilder.Entity("FinFlow.Domain.Models.Transaction", b =>
                 {
                     b.Navigation("TransactionTags");
                 });

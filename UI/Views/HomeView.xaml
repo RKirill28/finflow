@@ -7,13 +7,17 @@
              mc:Ignorable="d"
              d:DesignHeight="500" d:DesignWidth="700"
              FontFamily="Segoe UI"
-             xmlns:views="clr-namespace:FinFlow.UI.Views"
+             xmlns:controls="clr-namespace:FinFlow.UI.Controls"
              xmlns:vm="clr-namespace:FinFlow.UI.ViewModels"
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
-             Background="#e6e6e6" Foreground="#1E2022">
-    <UserControl.DataContext>
-        <vm:HomeViewModel />
-    </UserControl.DataContext>
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             Background="#e6e6e6" Foreground="#1E2022"
+             d:DataContext="{d:DesignInstance Type=vm:HomeViewModel, IsDesignTimeCreatable=False}">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding InitializeCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -34,74 +38,40 @@
                 </Grid.ColumnDefinitions>
 
                 <Border Grid.ColumnSpan="3" Background="#fff" Height="100" CornerRadius="12" VerticalAlignment="Top" />
+                
+                <controls:AccountCard 
+                    Grid.Column="0"
+                    AccountAmount="{Binding SelectedAccount.Balance}"
+                    AccountName="{Binding SelectedAccount.Name}"
+                    SelectCommand="{Binding SelectedAccount}"
+                    ImageSource="pack://application:,,,/Assets/TBankCardBG.png"
+                    BalanceColor="White"
+                    IsPlaceholder="{Binding HasCardAccount}"
+                    PlaceHolderButtonContent="Карта"
+                    OnActionBtn="True"
+                    TitleColor="White"/>
 
-                <Border Grid.Column="0" CornerRadius="12" Margin="10 10 10 0" Height="100" VerticalAlignment="Top">
-                    <Border.Effect>
-                        <DropShadowEffect Color="Black"
-                                          ShadowDepth="0"
-                                          BlurRadius="10"
-                                          Opacity="0.5" />
-                    </Border.Effect>
-
-                    <Border.Background>
-                        <ImageBrush ImageSource="pack://application:,,,/Assets/TBankCardBG.png" Stretch="Fill"></ImageBrush>
-                    </Border.Background>
-                    <Grid VerticalAlignment="Stretch" HorizontalAlignment="Left" Margin="15 5 0 5">
-                        <TextBlock 
-                            Text="Карта Т-Банк" 
-                            FontSize="15" FontWeight="500" VerticalAlignment="Top" Foreground="#fff" />
-
-                        <TextBlock 
-                                Text="85 000 ₽" 
-                                FontSize="18" FontWeight="Bold" VerticalAlignment="Bottom" Foreground="#fff" />
-                    </Grid>
-                </Border>
-
-                <Border Grid.Column="1" CornerRadius="12" Margin="10 10 10 0" Height="100" VerticalAlignment="Top">
-                    <Border.Effect>
-                        <DropShadowEffect Color="Black"
-                                          ShadowDepth="0"
-                                          BlurRadius="10"
-                                          Opacity="0.5" />
-                    </Border.Effect>
-                    <Border.Background>
-                        <ImageBrush ImageSource="pack://application:,,,/Assets/BorderCashBG.jpg" Stretch="UniformToFill"></ImageBrush>
-                    </Border.Background>
-
-                    <Grid VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="15 5 0 5">
-                        <TextBlock 
-                                Text="Наличные" 
-                                FontSize="15" FontWeight="500" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-
-                        <TextBlock 
-                            Text="8 000 ₽" 
-                            FontSize="18" FontWeight="Bold" VerticalAlignment="Bottom" HorizontalAlignment="Left" />
-                    </Grid>
-                </Border>
-
-                <Border Grid.Column="2" CornerRadius="12" Margin="10 10 10 0" Height="100" VerticalAlignment="Top">
-                    <Border.Effect>
-                        <DropShadowEffect Color="Black"
-                                          ShadowDepth="0"
-                                          BlurRadius="10"
-                                          Opacity="0.5" />
-                    </Border.Effect>
-                    <Border.Background>
-                        <ImageBrush ImageSource="pack://application:,,,/Assets/BorderInvestingBG.jpg" Stretch="UniformToFill"></ImageBrush>
-                    </Border.Background>
-                    <Grid VerticalAlignment="Stretch" HorizontalAlignment="Left" Margin="15 5 0 5">
-                        <TextBlock 
-                                Text="Инвестиции" 
-                                FontSize="15" FontWeight="500" VerticalAlignment="Top"/>
-                        <StackPanel Orientation="Vertical" VerticalAlignment="Bottom" HorizontalAlignment="Left">
-                            <TextBlock Text="+2.1%" FontSize="18" Foreground="#16A34A" VerticalAlignment="Bottom"></TextBlock>
-                            <TextBlock 
-                                Text="4 000 ₽" 
-                                FontSize="18" FontWeight="Bold" 
-                                VerticalAlignment="Bottom"/>
-                        </StackPanel>
-                    </Grid>
-                </Border>
+                <controls:AccountCard 
+                    Grid.Column="1"
+                    AccountAmount="{Binding CashAccount.Balance}"
+                    AccountName="{Binding CashAccount.Name}"
+                    ImageSource="pack://application:,,,/Assets/BorderCashBG.jpg"
+                    BalanceColor="Black"
+                    IsPlaceholder="{Binding HasCashAccount}"
+                    SelectCommand="{Binding SelectTab, RelativeSource={RelativeSource TemplatedParent}}"
+                    PlaceHolderButtonContent="Наличные"
+                    OnActionBtn="False"
+                    TitleColor="Black"/>
+                
+                <controls:AccountCard 
+                    Grid.Column="2"
+                    AccountAmount="{Binding InvestAccount.Balance}"
+                    AccountName="{Binding InvestAccount.Name}"
+                    ImageSource="pack://application:,,,/Assets/BorderInvestingBG.jpg"
+                    BalanceColor="Black"
+                    IsPlaceholder="{Binding HasInvestAccount}"
+                    PlaceHolderButtonContent="Инвестиционный счет"
+                    TitleColor="Black"/>
             </Grid>
         </Grid>
 
@@ -126,8 +96,6 @@
                                    FontWeight="500"
                                    VerticalAlignment="Center"/>
                     </StackPanel>
-
-
                     <lvc:PieChart 
                         VerticalAlignment="Center" 
                         Height="200" 

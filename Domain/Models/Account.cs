@@ -11,5 +11,10 @@ public class Account
     
     public decimal Balance { get; set; }
     public string? Photo { get; set; }
+    public bool IsPersonal { get; set; } = true;
+    
     public AccountType Type { get; set; }
+    
+    public int CardTypeId { get; set; }
+    public CardType? CardType { get; set; }
 }

@@ -2,7 +2,7 @@
 
 public enum AccountType
 {
-    Checking,
+    Card,
     Credit,
     Cash,
     Investment

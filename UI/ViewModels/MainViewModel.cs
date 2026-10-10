@@ -1,53 +1,49 @@
-﻿using System.Windows.Input;
-using FinFlow.UI.Infrastructure;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using FinFlow.Domain.Models;
+using FinFlow.Services.Interfaces;
 
 namespace FinFlow.UI.ViewModels;
 
-public class MainViewModel : ViewModelBase
+public partial class MainViewModel : ViewModelBase
 {
-    private ViewModelBase _currentView;
-    private NavigationTab _activeTab = NavigationTab.Home;
-    
-    public ViewModelBase CurrentView
-    {
-        get => _currentView;
-        set => SetProperty(ref _currentView, value);
-    }
-    
-    public HomeViewModel HomeVM { get; } = new();
-    public TransactionsViewModel TransactionVM { get; } = new();
-    
-    public NavigationTab ActiveTab
-    {
-        get => _activeTab;
-        set => SetProperty(ref _activeTab, value);
-    }
-    
-    public ICommand SelectTabCommand { get; }
+    private readonly IAccountService _accountService;
+    public INavigationService Navigation { get; }
+    [ObservableProperty] private ViewModelBase? _currentView;
+    [ObservableProperty] private NavigationTab _activeTab = NavigationTab.Home;
+    [ObservableProperty] private decimal _totalBalance;
 
-    public MainViewModel()
+    public MainViewModel(INavigationService navigationService, IAccountService accountService)
     {
-        SelectTabCommand = new RelayCommand(parameter =>
-        {
-            // Приводим parameter из object в NavigationTab, если object это NavigationTab
-            if (parameter is NavigationTab tab)
-            {
-                SwitchTab(tab);
-                Console.WriteLine("Selected Tab: " + tab.ToString());
-            }
-        });
-        SwitchTab(NavigationTab.Home);
+        Navigation = navigationService;
+        Navigation.NavigateTo<HomeViewModel>();
+        _accountService = accountService;
+    }
+    
+    [RelayCommand]
+    private async Task InitializeAsync()
+    {
+        TotalBalance = await _accountService.GetTotalBalanceAsync();
     }
 
-    private void SwitchTab(NavigationTab tab)
+    [RelayCommand]
+    private void SelectHomeView()
     {
-        ActiveTab = tab;
-        CurrentView = tab switch
-        {
-            NavigationTab.Home => HomeVM,
-            NavigationTab.Transactions => TransactionVM,
-            _ => HomeVM,
-        };
+        ActiveTab = NavigationTab.Home;
+        Navigation.NavigateTo<HomeViewModel>();
+    }
+    
+    [RelayCommand]
+    private void SelectTransactionView()
+    {
+        ActiveTab = NavigationTab.Transactions;
+        Navigation.NavigateTo<TransactionsViewModel>();
+    }
+
+    [RelayCommand]
+    private void Navigate(Type? viewModelType)
+    {
+        if (viewModelType == null) return;
+        Navigation.NavigateTo(viewModelType);
     }
 }

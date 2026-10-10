@@ -61,6 +61,17 @@ public class IconButton : DefaultButton
         set => SetValue(IconSizeProperty, value);
     }
     
+    public static readonly DependencyProperty HoverBackgroundProperty = DependencyProperty.Register(
+        nameof(HoverBackground),
+        typeof(Brush),
+        typeof(IconButton),
+        new PropertyMetadata(new SolidColorBrush((Color)ColorConverter.ConvertFromString("#BFBFBF"))));
+
+    public Brush HoverBackground
+    {
+        get => (Brush)GetValue(HoverBackgroundProperty);
+        set => SetValue(HoverBackgroundProperty, value);
+    }
     
     public static readonly DependencyProperty IconMarginProperty = DependencyProperty.Register(
         nameof(IconMargin),

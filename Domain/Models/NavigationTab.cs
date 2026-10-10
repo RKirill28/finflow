@@ -6,5 +6,6 @@ public enum NavigationTab
     Transactions,
     Analytics,
     Budget,
-    Settings
+    Settings,
+    CreateAcc
 }

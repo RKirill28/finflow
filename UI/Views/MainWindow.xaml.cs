@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using FinFlow.UI.ViewModels;
 
 namespace FinFlow.UI.Views;
 
@@ -7,8 +8,9 @@ namespace FinFlow.UI.Views;
 /// </summary>
 public partial class MainWindow : Window
 {
-    public MainWindow()
+    public MainWindow(MainViewModel vm)
     {
         InitializeComponent();
+        DataContext = vm;
     }
 }
