@@ -6,11 +6,8 @@ public interface IAccountService
 {
     Task<List<Account>> GetAccountsAsync();
     public Task<decimal> GetTotalBalanceAsync(CancellationToken cancellationToken = default);
-    public Task<decimal> GetBalanceByTypeAsync(AccountType type);
-    public Task<Account?> GetAccountByTypeAsync(AccountType type);
-
-    public Task<bool> HasAccountByTypeAsync(AccountType type);
-    /*
-    Task CreateAccountAsync(Account account);
-*/
+    public Task<decimal> GetBalanceByTypeAsync(AccountType type, CancellationToken cancellationToken = default);
+    public Task<Account?> GetAccountByTypeAsync(AccountType type, CancellationToken cancellationToken = default);
+    public Task<bool> HasAccountByTypeAsync(AccountType type, CancellationToken cancellationToken = default);
+    public Task<int> CreateAccountAsync(Account account);
 }

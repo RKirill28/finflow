@@ -1,6 +1,6 @@
 ﻿namespace FinFlow.UI.ViewModels;
 
-public class TransactionsViewModel : ViewModelBase
+public partial class TransactionsViewModel : ViewModelBase
 {
     
 }

@@ -4,6 +4,10 @@
              xmlns:local="clr-namespace:FinFlow.UI">
     <Application.Resources>
         <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Themes/Colors.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Themes/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

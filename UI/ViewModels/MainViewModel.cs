@@ -1,42 +1,91 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using FinFlow.Domain.Models;
+using CommunityToolkit.Mvvm.Messaging;
 using FinFlow.Services.Interfaces;
+using FinFlow.Services.Messages;
+using FinFlow.Services.Notifications;
+using Microsoft.Extensions.Logging;
+using Npgsql;
 
 namespace FinFlow.UI.ViewModels;
 
-public partial class MainViewModel : ViewModelBase
+public partial class MainViewModel : ViewModelBase, IAsyncInitializable, IRecipient<AccountsChangedMessage>
 {
     private readonly IAccountService _accountService;
+    private readonly ILogger<MainViewModel> _logger;
+
     public INavigationService Navigation { get; }
+    public INotificationService Notifications { get; }
+
     [ObservableProperty] private ViewModelBase? _currentView;
-    [ObservableProperty] private NavigationTab _activeTab = NavigationTab.Home;
     [ObservableProperty] private decimal _totalBalance;
 
-    public MainViewModel(INavigationService navigationService, IAccountService accountService)
+    public MainViewModel(
+        INavigationService navigationService,
+        IAccountService accountService,
+        INotificationService notifications,
+        ILogger<MainViewModel> logger)
     {
-        Navigation = navigationService;
-        Navigation.NavigateTo<HomeViewModel>();
         _accountService = accountService;
+        _logger = logger;
+        Navigation = navigationService;
+        Notifications = notifications;
+        
+        // Подписка на сообщения (слабая ссылка: подписчик не "залипнет" в памяти)
+        WeakReferenceMessenger.Default.Register(this);
+
+        Navigation.NavigateTo<HomeViewModel>();
+
+        // MainViewModel не проходит через NavigationService, поэтому инициализируем сами
+        _ = InitializeAsync();
     }
-    
-    [RelayCommand]
-    private async Task InitializeAsync()
+
+    public async Task InitializeAsync()
     {
-        TotalBalance = await _accountService.GetTotalBalanceAsync();
+        try
+        {
+            TotalBalance = await _accountService.GetTotalBalanceAsync();
+            _logger.LogInformation("Успешно загрузил общий баланс");
+            Notifications.ShowSuccess("Успешно загрузил общий баланс");
+        }
+        catch (PostgresException ex)
+        {
+            if (ex.SqlState == "28P01")
+            {
+                _logger.LogError(ex, "Ошибка аутентификации в БД");
+                Notifications.ShowError("Ошибка аутентификации в БД");
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Не удалось загрузить общий баланс");
+            Notifications.ShowError("Не удалось загрузить общий баланс");
+        }
+    }
+
+    // Вызывается мессенджером, когда кто-то отправил AccountsChangedMessage
+    public void Receive(AccountsChangedMessage message)
+    {
+        _ = InitializeAsync();
+    }
+
+    // вот этим мы убираем сообщение с экрана
+    [RelayCommand]
+    private void DismissNotification(NotificationItem? item)
+    {
+        if (item is not null)
+            Notifications.Dismiss(item);
     }
 
     [RelayCommand]
     private void SelectHomeView()
     {
-        ActiveTab = NavigationTab.Home;
         Navigation.NavigateTo<HomeViewModel>();
     }
-    
+
     [RelayCommand]
     private void SelectTransactionView()
     {
-        ActiveTab = NavigationTab.Transactions;
         Navigation.NavigateTo<TransactionsViewModel>();
     }
 

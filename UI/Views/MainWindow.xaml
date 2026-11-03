@@ -10,15 +10,11 @@
         xmlns:views="clr-namespace:FinFlow.UI.Views"
         xmlns:emoji="clr-namespace:Emoji.Wpf;assembly=Emoji.Wpf"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:notif="clr-namespace:FinFlow.Services.Notifications"
         mc:Ignorable="d"
-        Title="Finance Flow" Height="500" Width="900" FontFamily="Segoe UI" Background="#e6e6e6" Foreground="#1E2022"
+        Title="Finance Flow" Height="500" Width="900" FontFamily="Segoe UI" Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel, IsDesignTimeCreatable=False}"
         ResizeMode="NoResize">
-    <i:Interaction.Triggers>
-        <i:EventTrigger EventName="Loaded">
-            <i:InvokeCommandAction Command="{Binding InitializeCommand}" />
-        </i:EventTrigger>
-    </i:Interaction.Triggers>
     <Window.Resources>
         <DataTemplate DataType="{x:Type vm:HomeViewModel}">
             <views:HomeView />
@@ -27,6 +23,10 @@
         <DataTemplate DataType="{x:Type vm:TransactionsViewModel}">
             <views:TransactionsView />
         </DataTemplate> 
+        
+        <DataTemplate DataType="{x:Type vm:CreateAccountViewModel}">
+            <views:CreateAccountView />
+        </DataTemplate>
     </Window.Resources>
     
     <Grid Margin="10">
@@ -45,7 +45,7 @@
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15 0 0 0">
                     <Path
                         Data="M14 9h8v6h-8z M20 3H5C3.346 3 2 4.346 2 6v12c0 1.654 1.346 3 3 3h15c1.103 0 2-.897 2-2v-2h-8c-1.103 0-2-.897-2-2V9c0-1.103.897-2 2-2h8V5c0-1.103-.897-2-2-2z" 
-                        Fill="#1E2022" VerticalAlignment="Center"
+                        Fill="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"
                         Margin="0 0 5 0"></Path>
                     <TextBlock Text="{Binding TotalBalance, StringFormat='Общий баланс: {0:N2} ₽'}"
                                FontSize="25"
@@ -54,8 +54,6 @@
                     />
                 </StackPanel>
             </StackPanel>
-            
-                       
             <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
                 <controls:IconButton 
                     HorizontalAlignment="Right"
@@ -229,5 +227,92 @@
             <ContentControl Grid.Column="1" Margin="10 0 0 0" Content="{Binding Navigation.CurrentView}"  />
                 
         </Grid>
+        <!--Toast notifications (bottom-right, поверх всего)-->
+        <ItemsControl Grid.Row="0" Grid.RowSpan="2"
+                      Width="320"
+                      HorizontalAlignment="Right"
+                      VerticalAlignment="Bottom"
+                      Focusable="False"
+                      ItemsSource="{Binding Notifications.Items}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type notif:NotificationItem}">
+                    <Border x:Name="toast"
+                            Margin="0 8 0 0"
+                            Background="{DynamicResource SurfaceBrush}"
+                            CornerRadius="10"
+                            Opacity="0">
+                        <Border.RenderTransform>
+                            <TranslateTransform x:Name="toastShift" X="40" />
+                        </Border.RenderTransform>
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.25" />
+                        </Border.Effect>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="6" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Цветная полоска слева: цвет зависит от типа уведомления -->
+                            <Border x:Name="accent"
+                                    Background="{DynamicResource InfoBrush}"
+                                    CornerRadius="10 0 0 10" />
+
+                            <TextBlock Grid.Column="1"
+                                       Margin="12"
+                                       VerticalAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       Text="{Binding Message}" />
+
+                            <controls:IconButton Grid.Column="2"
+                                                 VerticalAlignment="Top"
+                                                 Margin="0 6 6 0"
+                                                 Background="Transparent"
+                                                 IconSize="12"
+                                                 IconMargin="0"
+                                                 Command="{Binding DataContext.DismissNotificationCommand,
+                                                           RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
+                                                 CommandParameter="{Binding}"
+                                                 IconData="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                        </Grid>
+                    </Border>
+
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Type}" Value="{x:Static notif:NotificationType.Error}">
+                            <Setter TargetName="accent" Property="Background" Value="{DynamicResource ErrorBrush}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Type}" Value="{x:Static notif:NotificationType.Success}">
+                            <Setter TargetName="accent" Property="Background" Value="{DynamicResource SuccessBrush}" />
+                        </DataTrigger>
+
+                        <!-- Появление: плавное проявление + выезд справа -->
+                        <EventTrigger RoutedEvent="FrameworkElement.Loaded" SourceName="toast">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="toast"
+                                                     Storyboard.TargetProperty="Opacity"
+                                                     From="0" To="40" Duration="0:0:0.2">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseInOut" />
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                    
+                                    <DoubleAnimation Storyboard.TargetName="toastShift"
+                                                     Storyboard.TargetProperty="X"
+                                                     From="40" To="0" Duration="0:0:0.25">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseInOut" />
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
     </Grid>
 </Window>

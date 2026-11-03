@@ -23,25 +23,35 @@ public class AccountService : IAccountService
 
     public async Task<decimal> GetTotalBalanceAsync(CancellationToken cancellationToken = default)
     {
-        await using var context = await _contextFactory.CreateDbContextAsync();
+        await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
         return await context.Accounts.SumAsync(a => a.Balance, cancellationToken);
     }
 
-    public async Task<decimal> GetBalanceByTypeAsync(AccountType type)
+    // Метод возвращает decimal даже если счета нет
+    public async Task<decimal> GetBalanceByTypeAsync(AccountType type, CancellationToken cancellationToken = default)
     {
-        await using var context = await _contextFactory.CreateDbContextAsync();
-        return await context.Accounts.Where(a => a.Type == type).Select(a => a.Balance).FirstOrDefaultAsync();
+        await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
+        return await context.Accounts.Where(a => a.Type == type).Select(a => a.Balance).FirstOrDefaultAsync(cancellationToken);
     }
     
-    public async Task<Account?> GetAccountByTypeAsync(AccountType type)
+    public async Task<Account?> GetAccountByTypeAsync(AccountType type, CancellationToken cancellationToken = default)
     {
-        await using var context = await _contextFactory.CreateDbContextAsync();
-        return await context.Accounts.Where(a => a.Type == type).FirstOrDefaultAsync();
+        await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
+        return await context.Accounts.Where(a => a.Type == type).FirstOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<bool> HasAccountByTypeAsync(AccountType type)
+    public async Task<bool> HasAccountByTypeAsync(AccountType type, CancellationToken cancellationToken = default)
+    {
+        await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
+        return await context.Accounts.AnyAsync(a => a.Type == type, cancellationToken);
+    }
+    
+    // Создаем счет
+    public async Task<int> CreateAccountAsync(Account account)
     {
         await using var context = await _contextFactory.CreateDbContextAsync();
-        return await context.Accounts.AnyAsync(a => a.Type == type);
+        var newAccount = await context.Accounts.AddAsync(account);
+        await context.SaveChangesAsync();
+        return newAccount.Entity.Id;
     }
 }

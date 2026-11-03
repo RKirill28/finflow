@@ -7,7 +7,7 @@ public class Account
     public int Id { get; set; }
     
     [MaxLength(30)]
-    public string Name { get; set; }
+    public required string Name { get; set; }
     
     public decimal Balance { get; set; }
     public string? Photo { get; set; }
@@ -15,6 +15,6 @@ public class Account
     
     public AccountType Type { get; set; }
     
-    public int CardTypeId { get; set; }
+    public int? CardTypeId { get; set; }
     public CardType? CardType { get; set; }
 }

@@ -4,8 +4,8 @@ public class TransactionTag
 {
     public int Id { get; set; }
     
-    public int TransactionsId { get; set; }
-    public Transaction Transaction { get; set; } = null!;
-    
-    public Tag Tag { get; set; } = null!;
+    public int TransactionId { get; set; }
+    public required Transaction Transaction { get; set; }
+    public required Tag Tag { get; set; }
+    public int TagId { get; set; }
 }

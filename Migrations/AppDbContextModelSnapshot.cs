@@ -33,7 +33,7 @@ namespace FinFlow.Migrations
                     b.Property<decimal>("Balance")
                         .HasColumnType("numeric");
 
-                    b.Property<int>("CardTypeId")
+                    b.Property<int?>("CardTypeId")
                         .HasColumnType("integer");
 
                     b.Property<bool>("IsPersonal")
@@ -141,10 +141,10 @@ namespace FinFlow.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
-                    b.Property<int>("SourceAccountId")
+                    b.Property<int?>("SourceAccountId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("TargetAccountId")
+                    b.Property<int?>("TargetAccountId")
                         .HasColumnType("integer");
 
                     b.Property<int>("Type")
@@ -175,9 +175,6 @@ namespace FinFlow.Migrations
                     b.Property<int>("TransactionId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("TransactionsId")
-                        .HasColumnType("integer");
-
                     b.HasKey("Id");
 
                     b.HasIndex("TagId");
@@ -191,9 +188,7 @@ namespace FinFlow.Migrations
                 {
                     b.HasOne("FinFlow.Domain.Models.CardType", "CardType")
                         .WithMany()
-                        .HasForeignKey("CardTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("CardTypeId");
 
                     b.Navigation("CardType");
                 });
@@ -208,15 +203,11 @@ namespace FinFlow.Migrations
 
                     b.HasOne("FinFlow.Domain.Models.Account", "SourceAccount")
                         .WithMany()
-                        .HasForeignKey("SourceAccountId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("SourceAccountId");
 
                     b.HasOne("FinFlow.Domain.Models.Account", "TargetAccount")
                         .WithMany()
-                        .HasForeignKey("TargetAccountId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("TargetAccountId");
 
                     b.Navigation("Category");
 
