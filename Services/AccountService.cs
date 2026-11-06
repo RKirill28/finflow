@@ -21,6 +21,13 @@ public class AccountService : IAccountService
         return await context.Accounts.AsNoTracking().ToListAsync();
     }
 
+    public async Task<List<Account>> GetAccountsByTypeAsync(AccountType type,
+        CancellationToken cancellationToken = default)
+    {
+        await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
+        return await context.Accounts.Where(a => a.Type == type).AsNoTracking().ToListAsync(cancellationToken);
+    }
+
     public async Task<decimal> GetTotalBalanceAsync(CancellationToken cancellationToken = default)
     {
         await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);

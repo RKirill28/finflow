@@ -28,7 +28,10 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
     [ObservableProperty] private bool _hasInvestAccount;
     [ObservableProperty] private bool _hasCardAccount;
     
-    public INotificationService Notifications { get; }
+    private INotificationService Notifications { get; }
+    
+    private List<Account> _cardAccounts = new();
+    private int _currentCardIndex = 0;
 
     public HomeViewModel(
         IAccountService accountService,
@@ -59,6 +62,12 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
             if (HasCardAccount)
                 SelectedAccount = await _accountService.GetAccountByTypeAsync(AccountType.Card);
             
+            var cardAccounts = await _accountService.GetAccountsByTypeAsync(AccountType.Card);
+            var creditAccounts = await _accountService.GetAccountsByTypeAsync(AccountType.Credit);
+            
+            _cardAccounts.AddRange(cardAccounts);
+            _cardAccounts.AddRange(creditAccounts);
+            
             _logger.LogInformation("Успешно загрузил счета");
             Notifications.ShowSuccess("Успешно загрузил счета");
         }
@@ -74,6 +83,27 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
         }
     }
 
+    private void UpdateCurrentCard()
+    {
+        if (_cardAccounts.Count > 0)
+        {
+            SelectedAccount = _cardAccounts[_currentCardIndex];
+        }
+        else
+        {
+            SelectedAccount = null;
+        }
+    }
+
+    [RelayCommand]
+    private void NextCard()
+    {
+        if (_cardAccounts.Count <= 1) return;
+        
+        _currentCardIndex = (_currentCardIndex + 1) % _cardAccounts.Count;
+        SelectedAccount = _cardAccounts[_currentCardIndex];
+    }
+    
     [RelayCommand]
     private void GoToCreateAccount()
     {
