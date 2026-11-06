@@ -112,6 +112,19 @@ public class AccountCard : Control
         set => SetValue(SelectCommandProperty, value);
     }
     
+    
+    public static readonly DependencyProperty AddAccountCommandProperty = DependencyProperty.Register(
+        nameof(AddAccountCommand),
+        typeof(ICommand),
+        typeof(AccountCard),
+        new PropertyMetadata(null));
+    
+    public ICommand? AddAccountCommand 
+    {
+        get => (ICommand?)GetValue(AddAccountCommandProperty);
+        set => SetValue(AddAccountCommandProperty, value);
+    }
+    
     public static readonly DependencyProperty AccountAmountProperty = DependencyProperty.Register(
         nameof(AccountAmount),
         typeof(decimal),

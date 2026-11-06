@@ -36,6 +36,7 @@ public partial class App : Application
                 options => options.UseNpgsql(connectionString));
 
             services.AddTransient<IAccountService, AccountService>();
+            services.AddTransient<ICardTypeService, CardTypeService>();
             services.AddSingleton<Func<Type, ObservableObject>>(provider =>
                 viewModelType => (ObservableObject)provider.GetRequiredService(viewModelType));
             services.AddSingleton<INavigationService, NavigationService>();

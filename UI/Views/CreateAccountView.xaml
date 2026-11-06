@@ -12,23 +12,59 @@
              Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
              d:DataContext="{d:DesignInstance Type=vm:CreateAccountViewModel, IsDesignTimeCreatable=False}"
              d:DesignHeight="500" d:DesignWidth="700">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
     <Grid>
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-            <TextBox
-                HorizontalAlignment="Center" VerticalAlignment="Center"
-                Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Название счета"
-                Padding="3"
-                Width="200"/>
-            <TextBox
-                HorizontalAlignment="Center" VerticalAlignment="Center"
-                Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Изначальный баланс"
-                Padding="3"
-                Width="200" Margin="0 5 0 0"/>
+            <TextBlock Text="Создание счета" FontSize="40" FontWeight="Bold" Margin="0 0 0 20" />
             
-            <StackPanel Orientation="Vertical" Margin="0 20 0 0" HorizontalAlignment="Stretch">
-                <controls:IconButton Content="Создать счет" Background="White" Width="200" HoverBackground="#3CB371" />
+            <controls:DefaultComboBox 
+                ItemsSource="{Binding AccountTypeOptions}"
+                SelectedValue="{Binding SelectedAccountType}"
+                FontSize="15"
+                Cursor="Hand"
+                DisplayMemberPath="Title"
+                Placeholder="Выберите тип счета"
+                SelectedValuePath="Value" />
+            
+            <controls:DefaultComboBox 
+                ItemsSource="{Binding CardTypes}"
+                SelectedValue="{Binding SelectedCardType}"
+                FontSize="15"
+                Cursor="Hand"
+                DisplayMemberPath="Name"
+                Placeholder="Выберите типа карты"
+                Margin="0 10 0 0 "
+                Visibility="{Binding IsCardTypeVisible, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            
+            <controls:DefaultTextBox 
+                PlaceholderA="Название счета"
+                Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                Margin="0 10 0 0"/> 
+            
+            <StackPanel Margin="0 20 0 0 ">
+                <TextBlock Text="Изначальный баланс:" 
+                           FontSize="13" 
+                           Margin="8 0 0 0 "
+                           Foreground="{DynamicResource HoverBrush}"  />
+                <controls:MoneyTextBox PlaceholderA="Изначальный баланс" Value="{Binding Balance}" FontSize="15" /> 
+            </StackPanel>
+            
+            <CheckBox Content="Личный счет"
+                      IsChecked="{Binding IsPersonal}"
+                      Margin="8 15 0 0"
+                      Foreground="{DynamicResource TextPrimaryBrush}"/>
+            
+            <StackPanel Orientation="Vertical" Margin="0 20 0 0"  VerticalAlignment="Center">
+                <controls:IconButton Content="Создать" 
+                                     HorizontalAlignment="Stretch" 
+                                     Background="White" 
+                                     HoverBackground="#3CB371" 
+                                     Command="{Binding CreateAccountCommand}"
+                                     FontWeight="500"/>
                 <controls:IconButton 
-                    Content="Назад" Background="White" Width="200" Margin="0 5 0 0"
+                    Content="Назад" Background="White" HorizontalAlignment="Stretch" Margin="0 5 0 0"
                     Command="{Binding GoToHomeCommand}"/>
             </StackPanel>
         </StackPanel>

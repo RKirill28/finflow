@@ -39,6 +39,7 @@
                     ImageSource="pack://application:,,,/Assets/TBankCardBG.png"
                     BalanceColor="White"
                     IsPlaceholder="{Binding HasCardAccount}"
+                    AddAccountCommand="{Binding GoToCreateAccountCommand}"
                     PlaceHolderButtonContent="Карта"
                     OnActionBtn="True"
                     TitleColor="White"/>
@@ -51,7 +52,7 @@
                     BalanceColor="Black"
                     IsPlaceholder="{Binding HasCashAccount}"
                     PlaceHolderButtonContent="Наличные"
-                    SelectCommand="{Binding GoToCreateAccountCommand}"
+                    AddAccountCommand="{Binding GoToCreateAccountCommand}"
                     OnActionBtn="False"
                     TitleColor="Black"/>
                 
@@ -62,6 +63,7 @@
                     ImageSource="pack://application:,,,/Assets/BorderInvestingBG.jpg"
                     BalanceColor="Black"
                     IsPlaceholder="{Binding HasInvestAccount}"
+                    AddAccountCommand="{Binding GoToCreateAccountCommand}"
                     PlaceHolderButtonContent="Инвестиционный счет"
                     TitleColor="Black"/>
             </Grid>

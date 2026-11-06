@@ -95,4 +95,10 @@ public partial class MainViewModel : ViewModelBase, IAsyncInitializable, IRecipi
         if (viewModelType == null) return;
         Navigation.NavigateTo(viewModelType);
     }
+
+    [RelayCommand]
+    private void ButtonDontWork()
+    {
+        Notifications.ShowInfo("Опа, а это кнопка пока не работает");
+    }
 }

@@ -1,6 +1,6 @@
 ﻿namespace FinFlow.Domain.Models;
 
-public enum AccountType
+public enum AccountType 
 {
     Card,
     Credit,

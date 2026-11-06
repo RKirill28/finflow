@@ -141,7 +141,7 @@ namespace FinFlow.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
-                    b.Property<int?>("SourceAccountId")
+                    b.Property<int>("SourceAccountId")
                         .HasColumnType("integer");
 
                     b.Property<int?>("TargetAccountId")
@@ -203,7 +203,9 @@ namespace FinFlow.Migrations
 
                     b.HasOne("FinFlow.Domain.Models.Account", "SourceAccount")
                         .WithMany()
-                        .HasForeignKey("SourceAccountId");
+                        .HasForeignKey("SourceAccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("FinFlow.Domain.Models.Account", "TargetAccount")
                         .WithMany()
