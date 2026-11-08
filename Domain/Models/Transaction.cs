@@ -12,8 +12,8 @@ public class Transaction
     
     public List<TransactionTag> TransactionTags { get; } = [];
     
-    public int CategoryId { get; set; }
-    public required Category Category { get; set; }
+    public int? CategoryId { get; set; }
+    public Category? Category { get; set; }
     
     public int? SourceAccountId { get; set; }
     public Account? SourceAccount { get; set; }

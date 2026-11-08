@@ -84,11 +84,13 @@ namespace FinFlow.Migrations
 
                     b.Property<string>("Color")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
 
                     b.Property<string>("Icon")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -132,7 +134,7 @@ namespace FinFlow.Migrations
                     b.Property<decimal>("Amount")
                         .HasColumnType("numeric");
 
-                    b.Property<int>("CategoryId")
+                    b.Property<int?>("CategoryId")
                         .HasColumnType("integer");
 
                     b.Property<DateTime>("Date")
@@ -141,7 +143,7 @@ namespace FinFlow.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
-                    b.Property<int>("SourceAccountId")
+                    b.Property<int?>("SourceAccountId")
                         .HasColumnType("integer");
 
                     b.Property<int?>("TargetAccountId")
@@ -197,15 +199,11 @@ namespace FinFlow.Migrations
                 {
                     b.HasOne("FinFlow.Domain.Models.Category", "Category")
                         .WithMany()
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("CategoryId");
 
                     b.HasOne("FinFlow.Domain.Models.Account", "SourceAccount")
                         .WithMany()
-                        .HasForeignKey("SourceAccountId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("SourceAccountId");
 
                     b.HasOne("FinFlow.Domain.Models.Account", "TargetAccount")
                         .WithMany()
