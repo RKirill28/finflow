@@ -36,8 +36,8 @@
                                     IconSize="10" 
                                     IconData="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
                                     IconMargin="0"
-                                    Background="#fff" 
-                                    Foreground="#1E2022"
+                                    Background="{DynamicResource SurfaceBrush}" 
+                                    Foreground="{DynamicResource TextPrimaryBrush}"
                                     Margin="0 0 -7 0"
                                     Command="{TemplateBinding SelectCommand}"
                                     VerticalAlignment="Center" HorizontalAlignment="Right" />
@@ -47,14 +47,14 @@
                         <!-- СЛОЙ 2: Затеменение и кнопка "Добавить" поверх размытой карточки -->
                         <Border x:Name="placeholderOverlay"
                                 CornerRadius="12"
-                                Background="#66000000"
+                                Background="{DynamicResource OverlayBrush}"
                                 Visibility="Collapsed">
                             
                             <controls:IconButton 
                                 Content="{TemplateBinding PlaceHolderButtonContent}"
                                 Command="{TemplateBinding AddAccountCommand}"
-                                Background="#FFF"
-                                Foreground="#1E2022"
+                                Background="{DynamicResource SurfaceBrush}"
+                                Foreground="{DynamicResource TextPrimaryBrush}"
                                 FontSize="13"
                                 FontWeight="SemiBold"
                                 HorizontalAlignment="Center"
@@ -92,7 +92,7 @@
         <Setter Property="Padding" Value="8"/>
         <Setter Property="FontSize" Value="15"/>
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Background" Value="#fff" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
         
         <Setter Property="Template">
             <Setter.Value>
@@ -115,20 +115,20 @@
                     <ControlTemplate.Triggers>
                         <!-- Ховер -->
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="buttonBorder" Property="Background" Value="#BFBFBF"/>
+                            <Setter TargetName="buttonBorder" Property="Background" Value="{DynamicResource HoverBrush}"/>
                         </Trigger>
                         
                         <!-- Нажатие -->
                         <!--
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="buttonBorder" Property="Background" Value="#E6E6E6"/>
+                            <Setter TargetName="buttonBorder" Property="Background" Value="{DynamicResource BackgroundBrush}"/>
                         </Trigger>
                         -->
 
                         <!-- Неактивное состояние (IsEnabled=False) -->
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="buttonBorder" Property="Background" Value="#F0F0F0"/>
-                            <Setter Property="Foreground" Value="#888888"/>
+                            <Setter TargetName="buttonBorder" Property="Background" Value="{DynamicResource DisabledSurfaceBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}"/>
                             <Setter Property="Cursor" Value="Arrow"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -290,7 +290,7 @@
     </Style>
     
     <Style TargetType="{x:Type controls:DefaultTextBox}">
-        <Setter Property="Padding" Value="5" />
+        <Setter Property="Padding" Value="8,6" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
@@ -313,12 +313,11 @@
                                           HorizontalScrollBarVisibility="Hidden"
                                           VerticalScrollBarVisibility="Hidden"/>
                             <TextBlock x:Name="placeholder"
-                                       Margin="5 0 0 0 "
+                                       Margin="9,0,0,0"
                                        VerticalAlignment="Center"
-                                       FontSize="15"
                                        IsHitTestVisible="False"
                                        Foreground="{DynamicResource TextDisabledBrush}"
-                                       Text="{TemplateBinding PlaceholderA}"
+                                       Text="{TemplateBinding Placeholder}"
                                        Visibility="Collapsed"/> 
                         </Grid>
                     </Border>
@@ -347,6 +346,7 @@
 
     <Style TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource {x:Type controls:DefaultButton}}">
         <Setter Property="Background" Value="Transparent" />
+        <Setter Property="HoverBackground" Value="{DynamicResource HoverBrush}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type controls:IconButton}">
@@ -384,20 +384,20 @@
                         </Trigger>
                         
                         <Trigger Property="IsActive" Value="True">
-                            <Setter Property="Background" Value="#fff" />
+                            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
                         </Trigger>
                         
                         <!-- Нажатие -->
                         <!--
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="buttonBorder" Property="Background" Value="#E6E6E6"/>
+                            <Setter TargetName="buttonBorder" Property="Background" Value="{DynamicResource BackgroundBrush}"/>
                         </Trigger>
                         -->
 
                         <!-- Неактивное состояние (IsEnabled=False) -->
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="buttonBorder" Property="Background" Value="#F0F0F0"/>
-                            <Setter Property="Foreground" Value="#888888"/>
+                            <Setter TargetName="buttonBorder" Property="Background" Value="{DynamicResource DisabledSurfaceBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}"/>
                             <Setter Property="Cursor" Value="Arrow"/>
                         </Trigger>
                         

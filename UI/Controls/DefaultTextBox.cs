@@ -12,15 +12,15 @@ public class DefaultTextBox : TextBox
             new FrameworkPropertyMetadata(typeof(DefaultTextBox)));
     } 
     
-    public static readonly DependencyProperty PlaceholderAProperty = DependencyProperty.Register(
-        nameof(PlaceholderA),
+    public static readonly DependencyProperty PlaceholderProperty = DependencyProperty.Register(
+        nameof(Placeholder),
         typeof(string),
         typeof(DefaultTextBox),
         new PropertyMetadata(""));
     
-    public string PlaceholderA 
+    public string Placeholder
     {
-        get => (string)GetValue(PlaceholderAProperty);
-        set => SetValue(PlaceholderAProperty, value);
+        get => (string)GetValue(PlaceholderProperty);
+        set => SetValue(PlaceholderProperty, value);
     }
 }

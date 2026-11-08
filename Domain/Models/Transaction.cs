@@ -15,8 +15,8 @@ public class Transaction
     public int CategoryId { get; set; }
     public required Category Category { get; set; }
     
-    public int SourceAccountId { get; set; }
-    public Account SourceAccount { get; set; }
+    public int? SourceAccountId { get; set; }
+    public Account? SourceAccount { get; set; }
     
     public int? TargetAccountId { get; set; }
     public Account? TargetAccount { get; set; }

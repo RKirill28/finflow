@@ -17,7 +17,7 @@
     </UserControl.Resources>
     <Grid>
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-            <TextBlock Text="Создание счета" FontSize="40" FontWeight="Bold" Margin="0 0 0 20" />
+            <TextBlock Text="Создание счета" FontSize="40" FontWeight="Bold" Margin="0 0 0 15" />
             
             <controls:DefaultComboBox 
                 ItemsSource="{Binding AccountTypeOptions}"
@@ -39,17 +39,12 @@
                 Visibility="{Binding IsCardTypeVisible, Converter={StaticResource BooleanToVisibilityConverter}}" />
             
             <controls:DefaultTextBox 
-                PlaceholderA="Название счета"
+                Placeholder="Название счета"
                 Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                FontSize="15"
                 Margin="0 10 0 0"/> 
             
-            <StackPanel Margin="0 20 0 0 ">
-                <TextBlock Text="Изначальный баланс:" 
-                           FontSize="13" 
-                           Margin="8 0 0 0 "
-                           Foreground="{DynamicResource HoverBrush}"  />
-                <controls:MoneyTextBox PlaceholderA="Изначальный баланс" Value="{Binding Balance}" FontSize="15" /> 
-            </StackPanel>
+            <controls:MoneyTextBox Placeholder="Изначальный баланс" Value="{Binding Balance}" FontSize="15" Margin="0 10 0 0" /> 
             
             <CheckBox Content="Личный счет"
                       IsChecked="{Binding IsPersonal}"

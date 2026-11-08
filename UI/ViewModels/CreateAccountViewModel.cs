@@ -28,6 +28,7 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
     [ObservableProperty] private AccountType _selectedAccountType = AccountType.Cash;
     [ObservableProperty] private CardType? _selectedCardType;
     [ObservableProperty] private bool _isCardTypeVisible;
+    [ObservableProperty] private IReadOnlyList<CardType> _cardTypes = [];
 
     public IReadOnlyList<AccountTypeOption> AccountTypeOptions { get; } =
     [
@@ -37,7 +38,6 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
         new AccountTypeOption(AccountType.Investment, "Инвестиции")
     ];
 
-    public List<CardType> CardTypes { get; } = new();
     
     public CreateAccountViewModel(
         IAccountService accountService,
@@ -52,7 +52,8 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
         _logger = logger;
         _notifications = notifications;
         
-        _ = InitializeAsync();
+        // InitializeAsync не вызываем потому что у нас класс реализует IAsyncInitializable
+        // И его сам запускает NavigationService
     }
 
 
@@ -60,9 +61,7 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
     {
         try
         {
-            var cardTypes = await _cardTypeService.GetCardTypesAsync();
-            CardTypes.Clear();
-            CardTypes.AddRange(cardTypes);
+            CardTypes = await _cardTypeService.GetCardTypesAsync();
         } catch (Exception ex)
         {
             _logger.LogError(ex, "Не удалось загрузить типы карт");
@@ -81,6 +80,12 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
         if (string.IsNullOrWhiteSpace(Name))
         {
             _notifications.ShowError("Название счета обязательно!");
+            return;
+        }
+
+        if ((SelectedAccountType == AccountType.Card || SelectedAccountType == AccountType.Credit) && SelectedCardType is null)
+        {
+            _notifications.ShowError("Тип карты обязателен!");
             return;
         }
 
