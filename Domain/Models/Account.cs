@@ -17,4 +17,6 @@ public class Account
     
     public int? CardTypeId { get; set; }
     public CardType? CardType { get; set; }
+    
+    public override string ToString() => $"{Name} {Balance.ToString("N2")}₽";
 }

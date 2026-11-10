@@ -38,7 +38,6 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
         new AccountTypeOption(AccountType.Investment, "Инвестиции")
     ];
 
-    
     public CreateAccountViewModel(
         IAccountService accountService,
         ICardTypeService cardTypeService,

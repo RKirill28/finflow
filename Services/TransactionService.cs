@@ -1,7 +1,10 @@
-﻿using FinFlow.Domain.Models;
+﻿using System.Transactions;
+using FinFlow.Domain.Models;
 using FinFlow.Data;
 using FinFlow.Services.Interfaces;
+using FinFlow.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
+using Transaction = FinFlow.Domain.Models.Transaction;
 
 namespace FinFlow.Services;
 
@@ -17,24 +20,26 @@ public class TransactionService : ITransactionService
     private async Task IncomeTransaction(Transaction transaction, AppDbContext context)
     {
         if (transaction.TargetAccountId is null)
-            throw new Exception("Невозможно совершить транзакцию типа Income если TargetAccount не указан");
+            throw new TransactionServiceException("Невозможно совершить транзакцию типа Income если TargetAccount не указан");
 
         if (transaction.CategoryId is null)
-            throw new Exception("Невозможно совершить транзакцию типа Income если CategoryId не указан");
+            throw new TransactionServiceException("Невозможно совершить транзакцию типа Income если CategoryId не указан");
 
         Category? category = await context.Categories.Where(category1 => category1.Id == transaction.CategoryId)
             .FirstOrDefaultAsync();
         if (category is null)
-            throw new Exception("Невозможно совершить транзакцию типа Income если указанной Category не существует");
+            throw new TransactionServiceException("Невозможно совершить транзакцию типа Income если указанной Category не существует");
 
         if (category.Type != CategoryType.Income)
-            throw new Exception(
+        {
+            throw new TransactionServiceException(
                 "Невозможно совершить транзакцию типа Income если у указанной Category не совпадает CategoryType");
+        }
 
         Account? account = await context.Accounts.Where(account1 => account1.Id == transaction.TargetAccountId)
             .FirstOrDefaultAsync();
         if (account is null)
-            throw new Exception(
+            throw new TransactionServiceException(
                 "Невозможно совершить транзакцию типа Income если указанный TargetAccount не существует");
         account.Balance += transaction.Amount;
     }
@@ -42,27 +47,27 @@ public class TransactionService : ITransactionService
     private async Task ExpenseTransaction(Transaction transaction, AppDbContext context)
     {
         if (transaction.SourceAccountId is null)
-            throw new Exception("Невозможно совершить транзакцию типа Expense если SourceAccount не указан");
+            throw new TransactionServiceException("Невозможно совершить транзакцию типа Expense если SourceAccount не указан");
 
         if (transaction.CategoryId is null)
-            throw new Exception("Невозможно совершить транзакцию типа Expense если CategoryId не указан");
+            throw new TransactionServiceException("Невозможно совершить транзакцию типа Expense если CategoryId не указан");
 
         Category? category = await context.Categories.Where(category1 => category1.Id == transaction.CategoryId)
             .FirstOrDefaultAsync();
         if (category is null)
-            throw new Exception("Невозможно совершить транзакцию типа Expense если указанной Category не существует");
+            throw new TransactionServiceException("Невозможно совершить транзакцию типа Expense если указанной Category не существует");
 
         if (category.Type != CategoryType.Expense)
-            throw new Exception(
+            throw new TransactionServiceException(
                 "Невозможно совершить транзакцию типа Expense если у указанной Category не совпадает CategoryType");
 
         Account? account = await context.Accounts.Where(account1 => account1.Id == transaction.SourceAccountId)
             .FirstOrDefaultAsync();
         if (account is null)
-            throw new Exception(
+            throw new TransactionServiceException(
                 "Невозможно совершить транзакцию типа Expense если указанный SourceAccount не существует");
         if (account.Balance < transaction.Amount)
-            throw new Exception(
+            throw new TransactionServiceException(
                 "Не достаточно средств для совершения транзакции типа Expense");
         account.Balance -= transaction.Amount;
     }
@@ -70,30 +75,30 @@ public class TransactionService : ITransactionService
     private async Task TransferTransaction(Transaction transaction, AppDbContext context)
     {
         if (transaction.SourceAccountId is null || transaction.TargetAccountId is null)
-            throw new Exception(
+            throw new TransactionServiceException(
                 "Невозможно совершить транзакцию типа Transfer если SourceAccount и TargetAccount не указаны");
         if (transaction.SourceAccountId == transaction.TargetAccountId)
-            throw new Exception("Невозможно совершить транзакцию с одним и тем же SourceAccount и TargetAccount");
+            throw new TransactionServiceException("Невозможно совершить транзакцию с одним и тем же SourceAccount и TargetAccount");
         if (transaction.CategoryId is not null)
-            throw new Exception("Невозможно совершить транзакцию типа Transfer если указан CategoryId");
+            throw new TransactionServiceException("Невозможно совершить транзакцию типа Transfer если указан CategoryId");
 
 
         Account? sourceAccount = await context.Accounts
             .Where(account1 => account1.Id == transaction.SourceAccountId)
             .FirstOrDefaultAsync();
         if (sourceAccount is null)
-            throw new Exception(
+            throw new TransactionServiceException(
                 "Невозможно совершить транзакцию типа Transfer если указанный SourceAccount не существует");
 
         if (sourceAccount.Balance < transaction.Amount)
-            throw new Exception(
+            throw new TransactionServiceException(
                 "На SourceAccount не достаточно средств для совершения транзакции типа Transfer");
 
         Account? targetAccount = await context.Accounts
             .Where(account1 => account1.Id == transaction.TargetAccountId)
             .FirstOrDefaultAsync();
         if (targetAccount is null)
-            throw new Exception(
+            throw new TransactionServiceException(
                 "Невозможно совершить транзакцию типа Transfer если указанный TargetAccount не существует");
 
         sourceAccount.Balance -= transaction.Amount;
@@ -103,7 +108,7 @@ public class TransactionService : ITransactionService
     public async Task<Transaction> CreateTransactionAsync(Transaction transaction)
     {
         if (transaction.Amount <= 0)
-            throw new Exception("Невозможно совершить транзакцию с суммой равной или меньшей нулю");
+            throw new TransactionServiceException("Невозможно совершить транзакцию с суммой равной или меньшей нулю");
 
         await using var context = await _contextFactory.CreateDbContextAsync();
         if (transaction.Type == TransactionType.Income)

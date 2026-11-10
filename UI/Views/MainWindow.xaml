@@ -27,6 +27,10 @@
         <DataTemplate DataType="{x:Type vm:CreateAccountViewModel}">
             <views:CreateAccountView />
         </DataTemplate>
+        
+        <DataTemplate DataType="{x:Type vm:CreateTransactionViewModel}">
+            <views:CreateTransactionView />
+        </DataTemplate>
     </Window.Resources>
     
     <Grid Margin="10">
@@ -100,6 +104,7 @@
                       HorizontalAlignment="Stretch"
                       Width="130">
                    <Grid.RowDefinitions>
+                       <RowDefinition />
                        <RowDefinition />
                        <RowDefinition />
                        <RowDefinition />
@@ -221,6 +226,19 @@
                                </Style.Triggers>
                            </Style>
                        </controls:IconButton.Style>
+                   </controls:IconButton>
+                   
+                   <controls:IconButton 
+                       Grid.Row="5"
+                       HorizontalAlignment="Stretch"
+                       FontWeight="Light"
+                       Content="Счет"
+                       Command="{Binding GoToCreateAccountCommand}"
+                       Margin="0, 0, 0, 10"
+                       HorizontalContentAlignment="Left"
+                       IconSize="20"
+                       IconMargin="0,0,8,0"
+                       IconData="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z">
                    </controls:IconButton>
                </Grid>
             </Grid>

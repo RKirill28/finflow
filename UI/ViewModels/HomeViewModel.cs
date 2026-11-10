@@ -1,11 +1,12 @@
 ﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
-
 using FinFlow.Domain.Models;
 using FinFlow.Services.Interfaces;
+using FinFlow.Services.Messages;
 using Microsoft.Extensions.Logging;
 
 namespace FinFlow.UI.ViewModels;
@@ -27,9 +28,9 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
     [ObservableProperty] private bool _hasCashAccount;
     [ObservableProperty] private bool _hasInvestAccount;
     [ObservableProperty] private bool _hasCardAccount;
-    
+
     private INotificationService Notifications { get; }
-    
+
     private List<Account> _cardAccounts = new();
     private int _currentCardIndex = 0;
 
@@ -57,16 +58,15 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
             HasInvestAccount = await _accountService.HasAccountByTypeAsync(AccountType.Investment);
             if (HasInvestAccount)
                 InvestAccount = await _accountService.GetAccountByTypeAsync(AccountType.Investment);
+            HasCardAccount = await _accountService.HasAccountByTypeAsync(AccountType.Card) || await _accountService.HasAccountByTypeAsync(AccountType.Credit);
 
-            HasCardAccount = await _accountService.HasAccountByTypeAsync(AccountType.Card);
-            if (HasCardAccount)
-                SelectedAccount = await _accountService.GetAccountByTypeAsync(AccountType.Card);
-            
             var cardAccounts = await _accountService.GetAccountsByTypeAsync(AccountType.Card);
             var creditAccounts = await _accountService.GetAccountsByTypeAsync(AccountType.Credit);
-            
+
             _cardAccounts.AddRange(cardAccounts);
             _cardAccounts.AddRange(creditAccounts);
+            
+            UpdateCurrentCard();
             
             _logger.LogInformation("Успешно загрузил счета");
             Notifications.ShowSuccess("Успешно загрузил счета");
@@ -86,30 +86,29 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
     private void UpdateCurrentCard()
     {
         if (_cardAccounts.Count > 0)
-        {
             SelectedAccount = _cardAccounts[_currentCardIndex];
-        }
         else
-        {
             SelectedAccount = null;
-        }
     }
 
     [RelayCommand]
     private void NextCard()
     {
-        if (_cardAccounts.Count <= 1) return;
-        
-        _currentCardIndex = (_currentCardIndex + 1) % _cardAccounts.Count;
-        SelectedAccount = _cardAccounts[_currentCardIndex];
+        if (_cardAccounts.Count <= 1)
+            Notifications.ShowInfo("У вас нету больше карт, создайте новый счет");
+        else
+        {
+            _currentCardIndex = (_currentCardIndex + 1) % _cardAccounts.Count;
+            SelectedAccount = _cardAccounts[_currentCardIndex];
+        }
     }
-    
+
     [RelayCommand]
     private void GoToCreateAccount()
     {
         _navigation.NavigateTo<CreateAccountViewModel>();
     }
-    
+
 
     public ISeries[] Series { get; set; } =
     {

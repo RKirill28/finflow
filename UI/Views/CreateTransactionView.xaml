@@ -1,0 +1,105 @@
+﻿<UserControl x:Class="FinFlow.UI.Views.CreateTransactionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:FinFlow.UI.Views"
+             mc:Ignorable="d"
+             FontFamily="Segoe UI"
+             xmlns:controls="clr-namespace:FinFlow.UI.Controls"
+             xmlns:vm="clr-namespace:FinFlow.UI.ViewModels"
+             Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
+             d:DataContext="{d:DesignInstance Type=vm:CreateTransactionViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="500" d:DesignWidth="700">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+            <TextBlock Text="Создание транзакции" FontSize="40" FontWeight="Bold" Margin="0 0 0 10" />
+            
+            <!--
+            <TextBlock Text="* Требуется указать хотя бы один счет: списания или получателя" 
+                       Foreground="{DynamicResource InfoBrush}"
+                       FontSize="12" FontWeight="Bold" Margin="0 0 0 10"/>
+                       -->
+            
+            <controls:DefaultComboBox 
+                ItemsSource="{Binding TransactionTypeOptions}"
+                SelectedValue="{Binding SelectedTransactionType}"
+                FontSize="15"
+                Cursor="Hand"
+                DisplayMemberPath="Title"
+                Placeholder="Выберите тип операции"
+                SelectedValuePath="Value" />
+            
+            <controls:DefaultComboBox 
+                ItemsSource="{Binding Accounts}"
+                SelectedValue="{Binding SelectedSourceAccountId}"
+                FontSize="15"
+                Cursor="Hand"
+                Placeholder="Выберите счет списания"
+                Margin="0 10 0 0" 
+                SelectedValuePath="Id" 
+                Visibility="{Binding IsSourceVisible, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            
+            <controls:DefaultComboBox 
+                ItemsSource="{Binding Accounts}"
+                SelectedValue="{Binding SelectedTargetAccountId}"
+                FontSize="15"
+                Cursor="Hand"
+                Placeholder="Выберите счет зачисления"
+                Margin="0 10 0 0" 
+                SelectedValuePath="Id" 
+                Visibility="{Binding IsTargetVisible, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            
+            <controls:DefaultComboBox 
+                ItemsSource="{Binding Categories}"
+                SelectedValue="{Binding SelectedCategoryId}"
+                FontSize="15"
+                Cursor="Hand"
+                Placeholder="Выберите категорию"
+                Margin="0 10 0 0" 
+                SelectedValuePath="Id"
+                Visibility="{Binding IsCategoryVisible, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            
+            <controls:DefaultTextBox 
+                Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                Placeholder="Комментарий к операции" 
+                FontSize="15" Margin="0 10 0 0" />
+            
+            <controls:MoneyTextBox 
+                Margin="0 10 0 0" 
+                FontSize="15"
+                Value="{Binding Amount}"
+                Placeholder="Сумма операции" />
+            
+            <Grid HorizontalAlignment="Stretch"
+                  Margin="0 10 0 0" 
+                  VerticalAlignment="Center" >
+                
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*" /> <!-- Хедер берет столько, сколько нужно -->
+                    <ColumnDefinition Width="1*" />    <!-- Остальное место занимает контент -->
+                </Grid.ColumnDefinitions>
+                
+                <controls:IconButton 
+                    Grid.Column="0"
+                    Content="Назад" 
+                    Background="{DynamicResource SurfaceBrush}" 
+                    HorizontalAlignment="Stretch" 
+                    Margin="0 0 2 0"
+                    Command="{Binding GoToBackCommand}"/>
+                
+                <controls:IconButton 
+                    Grid.Column="1"
+                    Content="Выполнить операцию" 
+                    HorizontalAlignment="Stretch" 
+                    Background="{DynamicResource SurfaceBrush}" 
+                    Margin="2 0 0 0"
+                    HoverBackground="{DynamicResource SuccessBrush}" 
+                    Command="{Binding CreateTransactionCommand}" />
+            </Grid>
+        </StackPanel>
+    </Grid>
+</UserControl>

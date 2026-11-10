@@ -15,7 +15,12 @@ public class AppDbContext : DbContext
 
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
-        
+    }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+        modelBuilder.Entity<Category>()
+            .ToTable(t => t.HasCheckConstraint("CK_ColorHexConstraint", "Color ~* '^#[a-f0-9]{6}$'"));
     }
 }
-

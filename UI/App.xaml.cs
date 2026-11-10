@@ -7,7 +7,6 @@ using FinFlow.Services;
 using FinFlow.Services.Interfaces;
 using FinFlow.UI.ViewModels;
 using FinFlow.UI.Views;
-
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
@@ -32,12 +31,12 @@ public partial class App : Application
             string connectionString = context.Configuration.GetConnectionString("DefaultConnection")
                                       ?? throw new InvalidOperationException("Connection string is null");
 
-            services.AddDbContextFactory<AppDbContext>(
-                options => options.UseNpgsql(connectionString));
+            services.AddDbContextFactory<AppDbContext>(options => options.UseNpgsql(connectionString));
 
             services.AddTransient<IAccountService, AccountService>();
             services.AddTransient<ICardTypeService, CardTypeService>();
             services.AddTransient<ITransactionService, TransactionService>();
+            services.AddTransient<ICategoryService, CategoryService>();
             services.AddSingleton<Func<Type, ObservableObject>>(provider =>
                 viewModelType => (ObservableObject)provider.GetRequiredService(viewModelType));
             services.AddSingleton<INavigationService, NavigationService>();
@@ -49,6 +48,7 @@ public partial class App : Application
             services.AddTransient<HomeViewModel>();
             services.AddTransient<CreateAccountViewModel>();
             services.AddTransient<TransactionsViewModel>();
+            services.AddTransient<CreateTransactionViewModel>();
 
             services.AddSingleton<MainWindow>();
         }).Build();
@@ -96,6 +96,6 @@ public partial class App : Application
         _host.Services.GetRequiredService<INotificationService>()
             .ShowError("Что-то пошло не так. Подробности в логе.");
 
-        e.Handled = true;   // не закрываем приложение
+        e.Handled = true; // не закрываем приложение
     }
 }

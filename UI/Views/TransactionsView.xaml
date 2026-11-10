@@ -5,8 +5,17 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:FinFlow.UI.Views"
              mc:Ignorable="d"
-             d:DesignHeight="300" d:DesignWidth="500">
+             FontFamily="Segoe UI"
+             xmlns:controls="clr-namespace:FinFlow.UI.Controls"
+             xmlns:vm="clr-namespace:FinFlow.UI.ViewModels"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
+             d:DataContext="{d:DesignInstance Type=vm:TransactionsViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="500" d:DesignWidth="700">
     <Grid>
         <TextBlock Text="Страница транзакций" Foreground="Black" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <controls:IconButton 
+            Command="{Binding CreateTransactionCommand}"
+            Content="Создать операцию"/>
     </Grid>
 </UserControl>

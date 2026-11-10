@@ -52,14 +52,18 @@
                       Foreground="{DynamicResource TextPrimaryBrush}"/>
             
             <StackPanel Orientation="Vertical" Margin="0 20 0 0"  VerticalAlignment="Center">
-                <controls:IconButton Content="Создать" 
-                                     HorizontalAlignment="Stretch" 
-                                     Background="White" 
-                                     HoverBackground="#3CB371" 
-                                     Command="{Binding CreateAccountCommand}"
-                                     FontWeight="500"/>
                 <controls:IconButton 
-                    Content="Назад" Background="White" HorizontalAlignment="Stretch" Margin="0 5 0 0"
+                    Content="Создать" 
+                    HorizontalAlignment="Stretch" 
+                    Background="{DynamicResource SurfaceBrush}" 
+                    HoverBackground="{DynamicResource SuccessBrush}" 
+                    Command="{Binding CreateAccountCommand}"
+                    FontWeight="500"/>
+                <controls:IconButton 
+                    Content="Назад" 
+                    Background="{DynamicResource SurfaceBrush}" 
+                    HorizontalAlignment="Stretch" 
+                    Margin="0 5 0 0"
                     Command="{Binding GoToHomeCommand}"/>
             </StackPanel>
         </StackPanel>

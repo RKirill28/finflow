@@ -84,8 +84,8 @@ namespace FinFlow.Migrations
 
                     b.Property<string>("Color")
                         .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
+                        .HasMaxLength(7)
+                        .HasColumnType("character varying(7)");
 
                     b.Property<string>("Icon")
                         .IsRequired()
@@ -102,7 +102,10 @@ namespace FinFlow.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categories");
+                    b.ToTable("Categories", t =>
+                        {
+                            t.HasCheckConstraint("CK_ColorHexConstraint", "Color ~* '^#[a-f0-9]{6}$'");
+                        });
                 });
 
             modelBuilder.Entity("FinFlow.Domain.Models.Tag", b =>

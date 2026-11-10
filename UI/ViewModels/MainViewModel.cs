@@ -101,4 +101,10 @@ public partial class MainViewModel : ViewModelBase, IAsyncInitializable, IRecipi
     {
         Notifications.ShowInfo("Опа, а это кнопка пока не работает");
     }
+    
+    [RelayCommand]
+    private void GoToCreateAccount()
+    {
+        Navigation.NavigateTo<CreateAccountViewModel>();
+    }
 }

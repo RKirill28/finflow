@@ -103,8 +103,4 @@
       </ApplicationDefinition>
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Domain\" />
-    </ItemGroup>
-
 </Project>

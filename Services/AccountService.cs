@@ -21,6 +21,14 @@ public class AccountService : IAccountService
         return await context.Accounts.AsNoTracking().ToListAsync();
     }
 
+    public async Task<List<Account>> GetAccountsByPersonalAsync(bool isPersonal,
+        CancellationToken cancellationToken = default)
+    {
+        await using var context = await _contextFactory.CreateDbContextAsync();
+        return await context.Accounts.AsNoTracking().Where(a => a.IsPersonal == isPersonal)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<List<Account>> GetAccountsByTypeAsync(AccountType type,
         CancellationToken cancellationToken = default)
     {
@@ -31,7 +39,7 @@ public class AccountService : IAccountService
     public async Task<decimal> GetTotalBalanceAsync(CancellationToken cancellationToken = default)
     {
         await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
-        return await context.Accounts.SumAsync(a => a.Balance, cancellationToken);
+        return await context.Accounts.Where(a => a.IsPersonal == true).SumAsync(a => a.Balance, cancellationToken);
     }
 
     // Метод возвращает decimal даже если счета нет
