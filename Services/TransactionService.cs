@@ -4,6 +4,7 @@ using FinFlow.Data;
 using FinFlow.Services.Interfaces;
 using FinFlow.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
+using SkiaSharp;
 using Transaction = FinFlow.Domain.Models.Transaction;
 
 namespace FinFlow.Services;
@@ -157,6 +158,7 @@ public class TransactionService : ITransactionService
             .Take(count).ToListAsync(cancellationToken);
     }
 
+
     public async Task<List<CategoryExpense>> GetExpenseSum(DateTime fromUtc, DateTime toUtc,
         CancellationToken cancellationToken = default)
     {
@@ -168,7 +170,9 @@ public class TransactionService : ITransactionService
             .Where(x => x.Type == TransactionType.Expense && x.Date >= fromUtc && x.Date <= toUtc && x.SourceAccount!.IsPersonal)
             .GroupBy(x => new { x.Category!.Name, x.Category.Color })
             .Select(g => new CategoryExpense(g.Key.Name, g.Key.Color, g.Sum(t => t.Amount)))
+            /*
             .OrderBy(x => x.Total)
+            */
             .ToListAsync(cancellationToken);
     }
 }

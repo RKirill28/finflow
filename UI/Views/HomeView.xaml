@@ -12,6 +12,9 @@
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
              Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
              d:DataContext="{d:DesignInstance Type=vm:HomeViewModel, IsDesignTimeCreatable=False}">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -89,11 +92,21 @@
                                    FontWeight="500"
                                    VerticalAlignment="Center"/>
                     </StackPanel>
+                    <TextBlock 
+                        Text="Расходов за последний месяц пока нету" 
+                        Visibility="{Binding HasExpenses, Converter={StaticResource BooleanToVisibilityConverter}}"
+                        Foreground="{DynamicResource InfoBrush}"
+                        FontSize="16"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center" 
+                        />
+                    
                     <lvc:PieChart 
                         VerticalAlignment="Center" 
                         Height="200" 
                         Margin="0 45 0 0"
                         LegendPosition="Right"
+                        Visibility="{Binding HasExpenses, Converter={StaticResource BooleanToVisibilityConverter}}"
                         Series="{Binding Series}">
                     </lvc:PieChart>
                 </Grid>
@@ -110,7 +123,6 @@
                     </StackPanel>
                 </Grid>
             </Border>
-
         </Grid>
     </Grid>
 </UserControl>

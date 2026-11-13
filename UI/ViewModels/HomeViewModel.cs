@@ -7,7 +7,9 @@ using LiveChartsCore.SkiaSharpView;
 using FinFlow.Domain.Models;
 using FinFlow.Services.Interfaces;
 using FinFlow.Services.Messages;
+using LiveChartsCore.SkiaSharpView.Painting;
 using Microsoft.Extensions.Logging;
+using SkiaSharp;
 
 
 // Бд отдает сумму расходов на каждую категорию для диграмм 
@@ -19,6 +21,7 @@ namespace FinFlow.UI.ViewModels;
 public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
 {
     private readonly IAccountService _accountService;
+    private readonly ITransactionService _transactionService;
     private readonly INavigationService _navigation;
     private readonly INotificationService _notifications;
     private readonly ILogger<HomeViewModel> _logger;
@@ -33,6 +36,9 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
     [ObservableProperty] private bool _hasCashAccount;
     [ObservableProperty] private bool _hasInvestAccount;
     [ObservableProperty] private bool _hasCardAccount;
+    
+    [ObservableProperty] private ISeries[] _series = [];
+    [ObservableProperty] private bool _hasExpenses;
 
     private INotificationService Notifications { get; }
 
@@ -41,16 +47,21 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
 
     public HomeViewModel(
         IAccountService accountService,
+        ITransactionService transactionService,
         INavigationService navigation,
         INotificationService notifications,
         ILogger<HomeViewModel> logger)
     {
         _accountService = accountService;
+        _transactionService = transactionService;
         _navigation = navigation;
         _logger = logger;
         Notifications = notifications;
     }
 
+    private static SKColor ParseColor(string hex) => 
+        SKColor.TryParse(hex, out var color) ? color : SKColors.Gray;
+    
     public async Task InitializeAsync()
     {
         IsLoading = true;
@@ -72,6 +83,20 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
             _cardAccounts.AddRange(creditAccounts);
             
             UpdateCurrentCard();
+
+            var now = DateTime.Now;
+            var fromUtc = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Local).ToUniversalTime();
+            var toUtc = DateTime.UtcNow;
+            
+            var expensesSum = await _transactionService.GetExpenseSum(fromUtc, toUtc);
+
+            Series = expensesSum.Select(e => (ISeries)new PieSeries<double>
+            {
+                Values = new [] {(double)e.Total},
+                Name = e.Name,
+                Fill = new SolidColorPaint(ParseColor(e.Color))
+            }).ToArray();
+            HasExpenses = Series.Length > 0;
             
             _logger.LogInformation("Успешно загрузил счета");
             Notifications.ShowSuccess("Успешно загрузил счета");
@@ -113,12 +138,4 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
     {
         _navigation.NavigateTo<CreateAccountViewModel>();
     }
-
-
-    public ISeries[] Series { get; set; } =
-    {
-        new PieSeries<int>() { Values = new int[] { 5 }, Name = "Home" },
-        new PieSeries<int>() { Values = new int[] { 2 }, Name = "Food" },
-        new PieSeries<int>() { Values = new int[] { 1 }, Name = "Entertainment" },
-    };
 }
