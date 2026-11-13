@@ -1,6 +1,7 @@
 ﻿<Application x:Class="FinFlow.UI.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:FinFlow.Domain.Models"
              xmlns:local="clr-namespace:FinFlow.UI">
     <Application.Resources>
         <ResourceDictionary>
@@ -8,6 +9,38 @@
                 <ResourceDictionary Source="pack://application:,,,/Themes/Colors.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/Themes/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            
+            <DataTemplate x:Key="TransactionRowTemplate" DataType="{x:Type models:TransactionRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        HorizontalAlignment="Left"
+                        Text="{Binding Title}"/>
+                    <TextBlock 
+                        Grid.Column="1"
+                        HorizontalAlignment="Center"
+                        Text="{Binding Subtitle}"/>
+                    <TextBlock
+                        HorizontalAlignment="Right"
+                        Grid.Column="2"
+                        Text="{Binding AmountText}" />
+                </Grid>
+            </DataTemplate>
+        
+            <DataTemplate x:Key="ShortTransactionRowTemplate" DataType="{x:Type models:TransactionRow}">
+                <Grid>
+                    <TextBlock 
+                        HorizontalAlignment="Left"
+                        Text="{Binding Title}"/>
+                    <TextBlock
+                        HorizontalAlignment="Right"
+                        Text="{Binding AmountText}" />
+                </Grid>
+            </DataTemplate>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

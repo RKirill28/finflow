@@ -13,9 +13,32 @@
              d:DataContext="{d:DesignInstance Type=vm:TransactionsViewModel, IsDesignTimeCreatable=False}"
              d:DesignHeight="500" d:DesignWidth="700">
     <Grid>
+        <Grid VerticalAlignment="Top">
+            <controls:IconButton 
+                Command="{Binding CreateTransactionCommand}"
+                IconMargin="0"
+                IconData="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"
+                Background="{DynamicResource SurfaceBrush}"
+                HorizontalAlignment="Left"/>
+            
+                <controls:DefaultComboBox 
+                    ItemsSource="{Binding TransactionFilterOptions}"
+                    SelectedItem="{Binding SelectedTypeOptionFilter}"
+                    DisplayMemberPath="Title"
+                    Cursor="Hand"
+                    Placeholder="Тип операции"
+                    FontSize="15"
+                    Width="200"
+                    HorizontalAlignment="Right"
+                    Background="{DynamicResource SurfaceBrush}"/>
+        </Grid>
+        <controls:DefaultListBox Title="Последние операции"
+                                 EmptyText="Операции не найдены"
+                                 ItemsSource="{Binding Transactions}"
+                                 ItemTemplate="{StaticResource TransactionRowTemplate}"
+                                 Margin="0 40 0 0"/>
+        <!--
         <TextBlock Text="Страница транзакций" Foreground="Black" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        <controls:IconButton 
-            Command="{Binding CreateTransactionCommand}"
-            Content="Создать операцию"/>
+        -->
     </Grid>
 </UserControl>

@@ -20,15 +20,18 @@ public class TransactionService : ITransactionService
     private async Task IncomeTransaction(Transaction transaction, AppDbContext context)
     {
         if (transaction.TargetAccountId is null)
-            throw new TransactionServiceException("Невозможно совершить транзакцию типа Income если TargetAccount не указан");
+            throw new TransactionServiceException(
+                "Невозможно совершить транзакцию типа Income если TargetAccount не указан");
 
         if (transaction.CategoryId is null)
-            throw new TransactionServiceException("Невозможно совершить транзакцию типа Income если CategoryId не указан");
+            throw new TransactionServiceException(
+                "Невозможно совершить транзакцию типа Income если CategoryId не указан");
 
         Category? category = await context.Categories.Where(category1 => category1.Id == transaction.CategoryId)
             .FirstOrDefaultAsync();
         if (category is null)
-            throw new TransactionServiceException("Невозможно совершить транзакцию типа Income если указанной Category не существует");
+            throw new TransactionServiceException(
+                "Невозможно совершить транзакцию типа Income если указанной Category не существует");
 
         if (category.Type != CategoryType.Income)
         {
@@ -47,15 +50,18 @@ public class TransactionService : ITransactionService
     private async Task ExpenseTransaction(Transaction transaction, AppDbContext context)
     {
         if (transaction.SourceAccountId is null)
-            throw new TransactionServiceException("Невозможно совершить транзакцию типа Expense если SourceAccount не указан");
+            throw new TransactionServiceException(
+                "Невозможно совершить транзакцию типа Expense если SourceAccount не указан");
 
         if (transaction.CategoryId is null)
-            throw new TransactionServiceException("Невозможно совершить транзакцию типа Expense если CategoryId не указан");
+            throw new TransactionServiceException(
+                "Невозможно совершить транзакцию типа Expense если CategoryId не указан");
 
         Category? category = await context.Categories.Where(category1 => category1.Id == transaction.CategoryId)
             .FirstOrDefaultAsync();
         if (category is null)
-            throw new TransactionServiceException("Невозможно совершить транзакцию типа Expense если указанной Category не существует");
+            throw new TransactionServiceException(
+                "Невозможно совершить транзакцию типа Expense если указанной Category не существует");
 
         if (category.Type != CategoryType.Expense)
             throw new TransactionServiceException(
@@ -78,9 +84,11 @@ public class TransactionService : ITransactionService
             throw new TransactionServiceException(
                 "Невозможно совершить транзакцию типа Transfer если SourceAccount и TargetAccount не указаны");
         if (transaction.SourceAccountId == transaction.TargetAccountId)
-            throw new TransactionServiceException("Невозможно совершить транзакцию с одним и тем же SourceAccount и TargetAccount");
+            throw new TransactionServiceException(
+                "Невозможно совершить транзакцию с одним и тем же SourceAccount и TargetAccount");
         if (transaction.CategoryId is not null)
-            throw new TransactionServiceException("Невозможно совершить транзакцию типа Transfer если указан CategoryId");
+            throw new TransactionServiceException(
+                "Невозможно совершить транзакцию типа Transfer если указан CategoryId");
 
 
         Account? sourceAccount = await context.Accounts
@@ -128,5 +136,39 @@ public class TransactionService : ITransactionService
         await context.Transactions.AddAsync(transaction);
         await context.SaveChangesAsync();
         return transaction;
+    }
+
+
+    public async Task<List<Transaction>> GetRecentAsync(int count, TransactionType? type = null,
+        CancellationToken cancellationToken = default)
+    {
+        await using var context = await _contextFactory.CreateDbContextAsync();
+
+        var query = context.Transactions.AsNoTracking();
+        if (type is not null)
+            query = query.Where(x => x.Type == type);
+
+        return await query
+            .OrderByDescending(x => x.Date)
+            .ThenByDescending(x => x.Id)
+            .Include(x => x.SourceAccount)
+            .Include(x => x.TargetAccount)
+            .Include(x => x.Category)
+            .Take(count).ToListAsync(cancellationToken);
+    }
+
+    public async Task<List<CategoryExpense>> GetExpenseSum(DateTime fromUtc, DateTime toUtc,
+        CancellationToken cancellationToken = default)
+    {
+        await using var context = await _contextFactory.CreateDbContextAsync();
+
+        // тут кароче GroupBy разбивает как бы все по категориям - корзинам, в каждом из которых ее транзакции
+        // x.SourceAccount!.IsPersonal - восклицательный знак здесь это указание компилятору, чтобы он верил что SourceAccount != null
+        return await context.Transactions.AsNoTracking()
+            .Where(x => x.Type == TransactionType.Expense && x.Date >= fromUtc && x.Date <= toUtc && x.SourceAccount!.IsPersonal)
+            .GroupBy(x => new { x.Category!.Name, x.Category.Color })
+            .Select(g => new CategoryExpense(g.Key.Name, g.Key.Color, g.Sum(t => t.Amount)))
+            .OrderBy(x => x.Total)
+            .ToListAsync(cancellationToken);
     }
 }

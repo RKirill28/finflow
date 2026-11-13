@@ -9,6 +9,11 @@ using FinFlow.Services.Interfaces;
 using FinFlow.Services.Messages;
 using Microsoft.Extensions.Logging;
 
+
+// Бд отдает сумму расходов на каждую категорию для диграмм 
+// сделать view для расчета расходов, одним запросом или тремя?
+// под каждую категорию расходов отдельный record CategoryExpense, с полями Value, Title и ее цвет Fill
+
 namespace FinFlow.UI.ViewModels;
 
 public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
