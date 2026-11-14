@@ -1,12 +1,11 @@
 ﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using CommunityToolkit.Mvvm.Messaging;
+using FinFlow.Data.Mappers;
 using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
 using FinFlow.Domain.Models;
 using FinFlow.Services.Interfaces;
-using FinFlow.Services.Messages;
 using LiveChartsCore.SkiaSharpView.Painting;
 using Microsoft.Extensions.Logging;
 using SkiaSharp;
@@ -39,6 +38,9 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
     
     [ObservableProperty] private ISeries[] _series = [];
     [ObservableProperty] private bool _hasExpenses;
+    
+    [ObservableProperty] private List<TransactionRow> _recentTransactions = new();
+    [ObservableProperty] private bool _hasRecentTransactions;
 
     private INotificationService Notifications { get; }
 
@@ -67,20 +69,19 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
         IsLoading = true;
         try
         {
-            HasCashAccount = await _accountService.HasAccountByTypeAsync(AccountType.Cash);
-            if (HasCashAccount)
-                CashAccount = await _accountService.GetAccountByTypeAsync(AccountType.Cash);
+            CashAccount = await _accountService.GetAccountByTypeAsync(AccountType.Cash);
+            HasCashAccount = CashAccount is not null;
 
-            HasInvestAccount = await _accountService.HasAccountByTypeAsync(AccountType.Investment);
-            if (HasInvestAccount)
-                InvestAccount = await _accountService.GetAccountByTypeAsync(AccountType.Investment);
-            HasCardAccount = await _accountService.HasAccountByTypeAsync(AccountType.Card) || await _accountService.HasAccountByTypeAsync(AccountType.Credit);
+            InvestAccount = await _accountService.GetAccountByTypeAsync(AccountType.Investment);
+            HasInvestAccount = InvestAccount is not null;
 
             var cardAccounts = await _accountService.GetAccountsByTypeAsync(AccountType.Card);
             var creditAccounts = await _accountService.GetAccountsByTypeAsync(AccountType.Credit);
 
             _cardAccounts.AddRange(cardAccounts);
             _cardAccounts.AddRange(creditAccounts);
+            
+            HasCardAccount = _cardAccounts.Count > 0;
             
             UpdateCurrentCard();
 
@@ -97,13 +98,14 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
                 Fill = new SolidColorPaint(ParseColor(e.Color))
             }).ToArray();
             HasExpenses = Series.Length > 0;
+
+            RecentTransactions = (await _transactionService.GetRecentAsync(5, null)).ToRows();
+            HasRecentTransactions = RecentTransactions.Count > 0;
             
             _logger.LogInformation("Успешно загрузил счета");
-            Notifications.ShowSuccess("Успешно загрузил счета");
         }
         catch (Exception ex)
         {
-            // Подробности для разработчика: в лог. Короткая фраза для пользователя: toast.
             _logger.LogError(ex, "Не удалось загрузить главную страницу");
             Notifications.ShowError("Не удалось загрузить данные счетов");
         }

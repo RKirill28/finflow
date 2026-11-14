@@ -1,11 +1,8 @@
-﻿using System.Transactions;
-using FinFlow.Domain.Models;
+﻿using FinFlow.Domain.Models;
 using FinFlow.Data;
 using FinFlow.Services.Interfaces;
 using FinFlow.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
-using SkiaSharp;
-using Transaction = FinFlow.Domain.Models.Transaction;
 
 namespace FinFlow.Services;
 
@@ -143,7 +140,7 @@ public class TransactionService : ITransactionService
     public async Task<List<Transaction>> GetRecentAsync(int count, TransactionType? type = null,
         CancellationToken cancellationToken = default)
     {
-        await using var context = await _contextFactory.CreateDbContextAsync();
+        await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
 
         var query = context.Transactions.AsNoTracking();
         if (type is not null)
@@ -159,20 +156,17 @@ public class TransactionService : ITransactionService
     }
 
 
-    public async Task<List<CategoryExpense>> GetExpenseSum(DateTime fromUtc, DateTime toUtc,
+    public async Task<IOrderedEnumerable<CategoryExpense>> GetExpenseSum(DateTime fromUtc, DateTime toUtc,
         CancellationToken cancellationToken = default)
     {
-        await using var context = await _contextFactory.CreateDbContextAsync();
+        await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
 
         // тут кароче GroupBy разбивает как бы все по категориям - корзинам, в каждом из которых ее транзакции
         // x.SourceAccount!.IsPersonal - восклицательный знак здесь это указание компилятору, чтобы он верил что SourceAccount != null
-        return await context.Transactions.AsNoTracking()
+        return (await context.Transactions.AsNoTracking()
             .Where(x => x.Type == TransactionType.Expense && x.Date >= fromUtc && x.Date <= toUtc && x.SourceAccount!.IsPersonal)
             .GroupBy(x => new { x.Category!.Name, x.Category.Color })
             .Select(g => new CategoryExpense(g.Key.Name, g.Key.Color, g.Sum(t => t.Amount)))
-            /*
-            .OrderBy(x => x.Total)
-            */
-            .ToListAsync(cancellationToken);
+            .ToListAsync(cancellationToken)).OrderByDescending(x => x.Total);
     }
 }

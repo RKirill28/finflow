@@ -116,11 +116,18 @@
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left">
                         <Image Source="pack://application:,,,/Assets/Stopwatch.png" Width="20" VerticalAlignment="Center"
                                Margin="0 0 5 0" Height="20"/>
-                        <TextBlock Text="Последние операции за месяц"
+                        <TextBlock Text="Последние 5 операций"
                                    FontSize="15"
                                    FontWeight="500"
                                    VerticalAlignment="Center"/>
                     </StackPanel>
+                    <controls:DefaultListBox 
+                        Title=""
+                        Padding="0"
+                        Margin="0 50 0 0"
+                        EmptyText="Операций пока нету"
+                        ItemsSource="{Binding RecentTransactions}"
+                        ItemTemplate="{StaticResource ShortTransactionRowTemplate}"/>
                 </Grid>
             </Border>
         </Grid>
