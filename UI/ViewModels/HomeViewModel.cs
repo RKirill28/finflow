@@ -15,7 +15,10 @@ using SkiaSharp;
 // сделать view для расчета расходов, одним запросом или тремя?
 // под каждую категорию расходов отдельный record CategoryExpense, с полями Value, Title и ее цвет Fill
 
+
 namespace FinFlow.UI.ViewModels;
+
+public sealed record ExpenseLegendItem(string Name, string Color);
 
 public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
 {
@@ -35,12 +38,14 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
     [ObservableProperty] private bool _hasCashAccount;
     [ObservableProperty] private bool _hasInvestAccount;
     [ObservableProperty] private bool _hasCardAccount;
-    
+
     [ObservableProperty] private ISeries[] _series = [];
     [ObservableProperty] private bool _hasExpenses;
-    
+
     [ObservableProperty] private List<TransactionRow> _recentTransactions = new();
     [ObservableProperty] private bool _hasRecentTransactions;
+
+    [ObservableProperty] private IReadOnlyList<ExpenseLegendItem> _legendItems = [];
 
     private INotificationService Notifications { get; }
 
@@ -61,9 +66,11 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
         Notifications = notifications;
     }
 
-    private static SKColor ParseColor(string hex) => 
+    private static SKColor ParseColor(string hex) =>
         SKColor.TryParse(hex, out var color) ? color : SKColors.Gray;
-    
+
+    private static string ToHex(SKColor c) => $"#{c.Red:X2}{c.Green:X2}{c.Blue:X2}";
+
     public async Task InitializeAsync()
     {
         IsLoading = true;
@@ -80,28 +87,30 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
 
             _cardAccounts.AddRange(cardAccounts);
             _cardAccounts.AddRange(creditAccounts);
-            
+
             HasCardAccount = _cardAccounts.Count > 0;
-            
+
             UpdateCurrentCard();
 
             var now = DateTime.Now;
             var fromUtc = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Local).ToUniversalTime();
             var toUtc = DateTime.UtcNow;
-            
+
             var expensesSum = await _transactionService.GetExpenseSum(fromUtc, toUtc);
 
             Series = expensesSum.Select(e => (ISeries)new PieSeries<double>
             {
-                Values = new [] {(double)e.Total},
+                Values = new[] { (double)e.Total },
                 Name = e.Name,
                 Fill = new SolidColorPaint(ParseColor(e.Color))
             }).ToArray();
             HasExpenses = Series.Length > 0;
 
+            LegendItems = expensesSum.Select(e => new ExpenseLegendItem(e.Name, ToHex(ParseColor(e.Color)))).ToArray();
+
             RecentTransactions = (await _transactionService.GetRecentAsync(5, null)).ToRows();
             HasRecentTransactions = RecentTransactions.Count > 0;
-            
+
             _logger.LogInformation("Успешно загрузил счета");
         }
         catch (Exception ex)
