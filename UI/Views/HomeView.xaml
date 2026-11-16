@@ -105,7 +105,7 @@
                         VerticalAlignment="Center" 
                         Height="200" 
                         Margin="0 45 0 0"
-                        LegendPosition="Right"
+                        LegendPosition="Bottom"
                         Visibility="{Binding HasExpenses, Converter={StaticResource BooleanToVisibilityConverter}}"
                         Series="{Binding Series}">
                     </lvc:PieChart>

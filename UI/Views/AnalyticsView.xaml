@@ -5,8 +5,64 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:FinFlow.UI.Views"
              mc:Ignorable="d"
-             d:DesignHeight="300" d:DesignWidth="500">
+             FontFamily="Segoe UI"
+             xmlns:controls="clr-namespace:FinFlow.UI.Controls"
+             xmlns:vm="clr-namespace:FinFlow.UI.ViewModels"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
+             d:DataContext="{d:DesignInstance Type=vm:AnalyticViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="500" d:DesignWidth="700">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Margin="0 0 0 10">
+            <controls:DefaultComboBox 
+                Placeholder="Выберите тип графика"
+                DisplayMemberPath="Title"
+                ItemsSource="{Binding DiagramTypeOptions}"
+                FontSize="15"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Left"
+                SelectedValuePath="Value"
+                SelectedItem="{Binding SelectedDiagramTypeOption}" 
+                Cursor="Hand" />
+            
+            <controls:DefaultComboBox 
+                Placeholder="Выберите период"
+                DisplayMemberPath="Title"
+                ItemsSource="{Binding PeriodOptions}"
+                FontSize="15"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Right"
+                SelectedValuePath="Value"
+                SelectedItem="{Binding SelectedPeriodOption}" 
+                Cursor="Hand" />
+        </Grid>
+        <TextBlock Grid.Row="1" Text="*Выберите тип и период графика" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource InfoBrush}"/>
+        <Border Grid.Row="1" 
+                CornerRadius="12"
+                Padding="8"
+                Background="{DynamicResource SurfaceBrush}"
+                Visibility="{Binding IsCartesianChartVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <lvc:CartesianChart
+                ZoomMode="X"
+                XAxes="{Binding XAxes}"
+                Series="{Binding CartesianChartSeries}" />    
+        </Border>
+        <Border Grid.Row="1" 
+                CornerRadius="12" 
+                Padding="8" 
+                Background="{DynamicResource SurfaceBrush}"
+                Visibility="{Binding IsPieChartVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <lvc:PieChart 
+                LegendPosition="Right"
+                Series="{Binding PieChartSeries}">
+            </lvc:PieChart>
+        </Border>
     </Grid>
 </UserControl>

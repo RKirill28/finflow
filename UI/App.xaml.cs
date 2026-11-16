@@ -46,6 +46,7 @@ public partial class App : Application
 
             services.AddTransient<MainViewModel>();
             services.AddTransient<HomeViewModel>();
+            services.AddTransient<AnalyticViewModel>();
             services.AddTransient<CreateAccountViewModel>();
             services.AddTransient<TransactionsViewModel>();
             services.AddTransient<CreateTransactionViewModel>();

@@ -46,7 +46,6 @@ public partial class TransactionsViewModel : ViewModelBase, IAsyncInitializable
     {
         SelectedTypeOptionFilter = TransactionFilterOptions[0];
         await LoadTransactionsAsync();
-        _notificationService.ShowSuccess("Загрузил транзакции");
     }
 
     public async Task LoadTransactionsAsync()

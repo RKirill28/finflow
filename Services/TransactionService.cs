@@ -155,7 +155,6 @@ public class TransactionService : ITransactionService
             .Take(count).ToListAsync(cancellationToken);
     }
 
-
     public async Task<IOrderedEnumerable<CategoryExpense>> GetExpenseSum(DateTime fromUtc, DateTime toUtc,
         CancellationToken cancellationToken = default)
     {
@@ -168,5 +167,21 @@ public class TransactionService : ITransactionService
             .GroupBy(x => new { x.Category!.Name, x.Category.Color })
             .Select(g => new CategoryExpense(g.Key.Name, g.Key.Color, g.Sum(t => t.Amount)))
             .ToListAsync(cancellationToken)).OrderByDescending(x => x.Total);
+    }
+
+    public async Task<IOrderedEnumerable<DailyExpense>> GetExpensesByDay(DateTime fromUtc, DateTime toUtc,
+        CancellationToken cancellationToken = default)
+    {
+        await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
+
+        // Тут кароче делаем Group by уже в памяти, потомучто в постгресе время по utc,
+        // и если была трата в 1:00, то по моему локальному времени она будет считаться как вчера
+        return (await context.Transactions.AsNoTracking()
+                .Where(x => x.Type == TransactionType.Expense && x.Date >= fromUtc && x.Date <= toUtc &&
+                            x.SourceAccount!.IsPersonal)
+                .Select(x => new { x.Date, x.Amount }).ToListAsync(cancellationToken))
+            .GroupBy(x => x.Date.ToLocalTime().Date)
+            .Select(g => new DailyExpense(g.Key.Date, g.Sum(t => t.Amount)))
+            .OrderBy(x => x.Day);
     }
 }

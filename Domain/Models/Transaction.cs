@@ -16,5 +16,3 @@ public class Transaction
     public Account? TargetAccount { get; set; }
 }
 
-
-public sealed record CategoryExpense(string Name, string Color, decimal Total);
