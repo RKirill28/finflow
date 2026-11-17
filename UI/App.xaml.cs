@@ -50,6 +50,7 @@ public partial class App : Application
             services.AddTransient<CreateAccountViewModel>();
             services.AddTransient<TransactionsViewModel>();
             services.AddTransient<CreateTransactionViewModel>();
+            services.AddTransient<AccountsViewModel>();
 
             services.AddSingleton<MainWindow>();
         }).Build();

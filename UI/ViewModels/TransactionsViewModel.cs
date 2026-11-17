@@ -7,11 +7,6 @@ using Microsoft.Extensions.Logging;
 
 namespace FinFlow.UI.ViewModels;
 
-public record TransactionFilterOption(TransactionType? Value, string Title)
-{
-    public override string ToString() => Title;
-};
-
 public partial class TransactionsViewModel : ViewModelBase, IAsyncInitializable
 {
     private readonly INavigationService _navigationService;

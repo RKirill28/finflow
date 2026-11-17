@@ -9,22 +9,6 @@ using SkiaSharp;
 
 namespace FinFlow.UI.ViewModels;
 
-public sealed record AnalyticsPeriodOption(AnalyticsPeriod Value, string Title)
-{
-    public override string ToString() => Title;
-}
-
-public enum AnalyticsDiagramType
-{
-    Line,
-    Pie
-}
-
-public sealed record DiagramTypeOption(AnalyticsDiagramType Value, string Title)
-{
-    public override string ToString() => Title;
-}
-
 public partial class AnalyticViewModel : ViewModelBase, IAsyncInitializable
 {
     private readonly ITransactionService _transactionService;

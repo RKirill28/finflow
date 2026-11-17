@@ -18,8 +18,6 @@ using SkiaSharp;
 
 namespace FinFlow.UI.ViewModels;
 
-public sealed record ExpenseLegendItem(string Name, string Color);
-
 public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
 {
     private readonly IAccountService _accountService;

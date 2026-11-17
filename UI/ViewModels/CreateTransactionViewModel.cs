@@ -9,11 +9,6 @@ using Microsoft.Extensions.Logging;
 
 namespace FinFlow.UI.ViewModels;
 
-public record TransactionTypeOption(TransactionType Value, string Title)
-{
-    public override string ToString() => Title;
-};
-
 public partial class CreateTransactionViewModel : ViewModelBase, IAsyncInitializable
 {
     private readonly ILogger<CreateTransactionViewModel> _logger;
@@ -70,7 +65,7 @@ public partial class CreateTransactionViewModel : ViewModelBase, IAsyncInitializ
     {
         try
         {
-            Accounts = await _accountService.GetAccountsAsync();
+            Accounts = await _accountService.GetUnarchivedAccountsAsync();
             if (Accounts.Count == 0)
             {
                 _notifications.ShowError("У вас нету ни одного счета, поэтому операция не возможна");

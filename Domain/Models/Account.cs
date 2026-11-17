@@ -12,6 +12,7 @@ public class Account
     public decimal Balance { get; set; }
     public string? Photo { get; set; }
     public bool IsPersonal { get; set; } = true;
+    public bool IsArchived { get; set; } = false;
     
     public AccountType Type { get; set; }
     

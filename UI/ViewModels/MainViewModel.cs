@@ -107,4 +107,10 @@ public partial class MainViewModel : ViewModelBase, IAsyncInitializable, IRecipi
     {
         Navigation.NavigateTo<CreateAccountViewModel>();
     }
+    
+    [RelayCommand]
+    private void GoToAccounts()
+    {
+        Navigation.NavigateTo<AccountsViewModel>();
+    }
 }

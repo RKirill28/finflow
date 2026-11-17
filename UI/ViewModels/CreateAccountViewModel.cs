@@ -8,12 +8,6 @@ using Microsoft.Extensions.Logging;
 
 namespace FinFlow.UI.ViewModels;
 
-
-public sealed record AccountTypeOption(AccountType Value, string Title)
-{
-    public override string ToString() => Title;
-};
-
 public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
 {
     private readonly ILogger<CreateAccountViewModel> _logger;
@@ -21,7 +15,7 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
     private readonly IAccountService _accountService;
     private readonly ICardTypeService _cardTypeService;
     private readonly INotificationService _notifications;
-        
+
     [ObservableProperty] private string _name;
     [ObservableProperty] private decimal _balance;
     [ObservableProperty] private bool _isPersonal = true;
@@ -29,6 +23,13 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
     [ObservableProperty] private CardType? _selectedCardType;
     [ObservableProperty] private bool _isCardTypeVisible;
     [ObservableProperty] private IReadOnlyList<CardType> _cardTypes = [];
+
+    [ObservableProperty] private string _headerText = "Создание счета";
+    [ObservableProperty] private string _btnText = "Создать";
+
+    [ObservableProperty] private bool _isEditAccount = false;
+
+    public int? EditAccountId { get; set; } = null;
 
     public IReadOnlyList<AccountTypeOption> AccountTypeOptions { get; } =
     [
@@ -50,7 +51,8 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
         _navigation = navigation;
         _logger = logger;
         _notifications = notifications;
-        
+
+
         // InitializeAsync не вызываем потому что у нас класс реализует IAsyncInitializable
         // И его сам запускает NavigationService
     }
@@ -61,28 +63,47 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
         try
         {
             CardTypes = await _cardTypeService.GetCardTypesAsync();
-        } catch (Exception ex)
+            if (EditAccountId is not null)
+            {
+                IsEditAccount = true;
+                HeaderText = "Изменение счета";
+                BtnText = "Изменить";
+                var acc = await _accountService.GetAccountByIdAsync(EditAccountId.Value);
+                if (acc is null)
+                {
+                    _notifications.ShowError("Указанный счет не найдет для изменения");
+                    _navigation.NavigateTo<AccountsViewModel>();
+                    return;
+                }
+
+                Name = acc.Name;
+                IsPersonal = acc.IsPersonal;
+                SelectedCardType = acc.CardType;
+                SelectedAccountType = acc.Type;
+            }
+        }
+        catch (Exception ex)
         {
             _logger.LogError(ex, "Не удалось загрузить типы карт");
             _notifications.ShowError("Не удалось загрузить типы карт");
         }
-        
     }
 
     partial void OnSelectedAccountTypeChanged(AccountType value)
     {
         IsCardTypeVisible = value == AccountType.Card || value == AccountType.Credit;
     }
-    
-    [RelayCommand]
-    private async Task CreateAccountAsync() {
+
+    private async Task CreateAccountAsync()
+    {
         if (string.IsNullOrWhiteSpace(Name))
         {
             _notifications.ShowError("Название счета обязательно!");
             return;
         }
 
-        if ((SelectedAccountType == AccountType.Card || SelectedAccountType == AccountType.Credit) && SelectedCardType is null)
+        if ((SelectedAccountType == AccountType.Card || SelectedAccountType == AccountType.Credit) &&
+            SelectedCardType is null)
         {
             _notifications.ShowError("Тип карты обязателен!");
             return;
@@ -102,19 +123,44 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
             await _accountService.CreateAccountAsync(account);
 
             WeakReferenceMessenger.Default.Send(new AccountsChangedMessage());
-            
+
             _notifications.ShowSuccess("Счет успешно создан!");
             _navigation.NavigateTo<HomeViewModel>();
         }
-        catch (Exception ex) {
+        catch (Exception ex)
+        {
             _logger.LogError(ex, "Ошибка при создании счета");
             _notifications.ShowError("Какая-та ошибка помешала создать счет :(");
         }
     }
+
+    private async Task EditAccountAsync()
+    {
+        if (EditAccountId is not null)
+            await _accountService.UpdateAccountAsync(EditAccountId.Value, Name, IsPersonal, SelectedAccountType,
+                SelectedCardType?.Id);
+        else
+            throw new Exception("Не указан счет для изменения");
+    }
+
+
+    [RelayCommand]
+    private void GoToBack()
+    {
+        if (IsEditAccount)
+            _navigation.NavigateTo<AccountsViewModel>();
+        else
+            _navigation.NavigateTo<HomeViewModel>();
+    }
     
     [RelayCommand]
-    private void GoToHome()
+    private async Task ExecuteAsync()
     {
-        _navigation.NavigateTo<HomeViewModel>();
+        if (IsEditAccount)
+            await EditAccountAsync();
+        else
+            await CreateAccountAsync();
+
+        GoToBack();
     }
 }

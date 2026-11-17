@@ -36,6 +36,9 @@ namespace FinFlow.Migrations
                     b.Property<int?>("CardTypeId")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("boolean");
+
                     b.Property<bool>("IsPersonal")
                         .HasColumnType("boolean");
 
