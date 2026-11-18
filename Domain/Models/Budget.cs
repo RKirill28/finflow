@@ -9,8 +9,9 @@ public class Budget
     public decimal Limit { get; set; }
     public BudgetPeriod Period { get; set; }
     
-    public required Category Category { get; set; }
-    public int CategoryId { get; set; }
+    // на самом деле без Category незя будет
+    public Category? Category { get; set; }
+    public int? CategoryId { get; set; }
     
     // необязательная привязка бюджета к конкретному счету
     public Account? Account { get; set; }
