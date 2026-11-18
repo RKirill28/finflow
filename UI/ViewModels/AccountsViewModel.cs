@@ -31,7 +31,7 @@ public partial class AccountsViewModel : ViewModelBase, IAsyncInitializable
         try
         {
             var accounts = await _accountService.GetAccountsAsync();
-            Accounts = accounts.ToRows();
+            Accounts = accounts.ToRows().OrderByDescending(x => x.Id).ToList();
         }
         catch (Exception ex)
         {

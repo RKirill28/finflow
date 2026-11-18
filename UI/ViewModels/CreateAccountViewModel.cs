@@ -137,12 +137,14 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
     private async Task EditAccountAsync()
     {
         if (EditAccountId is not null)
+        {
             await _accountService.UpdateAccountAsync(EditAccountId.Value, Name, IsPersonal, SelectedAccountType,
                 SelectedCardType?.Id);
+            GoToBack();
+        }
         else
             throw new Exception("Не указан счет для изменения");
     }
-
 
     [RelayCommand]
     private void GoToBack()
@@ -160,7 +162,5 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
             await EditAccountAsync();
         else
             await CreateAccountAsync();
-
-        GoToBack();
     }
 }
