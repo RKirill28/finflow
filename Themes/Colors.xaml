@@ -12,14 +12,18 @@
     <Color x:Key="ErrorColor">#C62828</Color>
     <Color x:Key="SuccessColor">#2E7D32</Color>
     <Color x:Key="InfoColor">#1565C0</Color>
+    <Color x:Key="WarningColor">#FFCC00</Color>
     
     <Color x:Key="OrangePrimaryColor">#FF8200</Color>
+    
     
     <Color x:Key="AccentHoverColor">#7EB4EA</Color>
     <Color x:Key="AccentFocusColor">#569DE5</Color>
 
     <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}" />
     <SolidColorBrush x:Key="AccentFocusBrush" Color="{StaticResource AccentFocusColor}" />
+    
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
     
     <SolidColorBrush x:Key="OrangePrimaryBrush" Color="{StaticResource OrangePrimaryColor}" />
 
