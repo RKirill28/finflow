@@ -12,6 +12,7 @@ public class AppDbContext : DbContext
     public DbSet<TransactionTag> TransactionTags => Set<TransactionTag>();
     public DbSet<Tag> Tags => Set<Tag>();
     public DbSet<CardType> CardTypes => Set<CardType>();
+    public DbSet<Budget> Budgets => Set<Budget>();
 
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
@@ -22,5 +23,7 @@ public class AppDbContext : DbContext
         base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Category>()
             .ToTable(t => t.HasCheckConstraint("CK_ColorHexConstraint", "Color ~* '^#[a-f0-9]{6}$'"));
+        modelBuilder.Entity<Budget>().HasIndex(b => new { b.CategoryId, b.AccountId, b.Period }); // составной уникальный индекс
+            // который привязывается на три поля
     }
 }

@@ -60,6 +60,40 @@ namespace FinFlow.Migrations
                     b.ToTable("Accounts");
                 });
 
+            modelBuilder.Entity("FinFlow.Domain.Models.Budget", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AccountId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Limit")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<int>("Period")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountId");
+
+                    b.HasIndex("CategoryId", "AccountId", "Period");
+
+                    b.ToTable("Budgets");
+                });
+
             modelBuilder.Entity("FinFlow.Domain.Models.CardType", b =>
                 {
                     b.Property<int>("Id")
@@ -199,6 +233,21 @@ namespace FinFlow.Migrations
                         .HasForeignKey("CardTypeId");
 
                     b.Navigation("CardType");
+                });
+
+            modelBuilder.Entity("FinFlow.Domain.Models.Budget", b =>
+                {
+                    b.HasOne("FinFlow.Domain.Models.Account", "Account")
+                        .WithMany()
+                        .HasForeignKey("AccountId");
+
+                    b.HasOne("FinFlow.Domain.Models.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId");
+
+                    b.Navigation("Account");
+
+                    b.Navigation("Category");
                 });
 
             modelBuilder.Entity("FinFlow.Domain.Models.Transaction", b =>
