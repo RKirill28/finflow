@@ -71,7 +71,7 @@ namespace FinFlow.Migrations
                     b.Property<int?>("AccountId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("CategoryId")
+                    b.Property<int>("CategoryId")
                         .HasColumnType("integer");
 
                     b.Property<decimal>("Limit")
@@ -89,7 +89,10 @@ namespace FinFlow.Migrations
 
                     b.HasIndex("AccountId");
 
-                    b.HasIndex("CategoryId", "AccountId", "Period");
+                    b.HasIndex("CategoryId", "AccountId", "Period")
+                        .IsUnique();
+
+                    NpgsqlIndexBuilderExtensions.AreNullsDistinct(b.HasIndex("CategoryId", "AccountId", "Period"), true);
 
                     b.ToTable("Budgets");
                 });
@@ -243,7 +246,9 @@ namespace FinFlow.Migrations
 
                     b.HasOne("FinFlow.Domain.Models.Category", "Category")
                         .WithMany()
-                        .HasForeignKey("CategoryId");
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Account");
 

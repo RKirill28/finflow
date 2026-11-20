@@ -11,7 +11,7 @@ public class Budget
     
     // на самом деле без Category незя будет
     public Category? Category { get; set; }
-    public int? CategoryId { get; set; }
+    public int CategoryId { get; set; }
     
     // необязательная привязка бюджета к конкретному счету
     public Account? Account { get; set; }

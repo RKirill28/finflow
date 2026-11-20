@@ -10,6 +10,66 @@
                 <ResourceDictionary Source="pack://application:,,,/Themes/Colors.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/Themes/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="BudgetRowTemplate" DataType="{x:Type models:BudgetRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock 
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Text="{Binding Id}" />
+                    
+                    <TextBlock 
+                        Grid.Column="1"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Text="{Binding Name}" />
+                    
+                    <TextBlock 
+                        Grid.Column="2"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Text="{Binding AccountName}" />
+                    
+                    <TextBlock 
+                        Grid.Column="3"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Text="{Binding CategoryName}" />
+                    
+                    <TextBlock 
+                        Grid.Column="4"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Text="{Binding LimitText}" />
+                    
+                    <TextBlock 
+                        Grid.Column="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Text="{Binding ProgressPercentage}" />
+                    
+                    <TextBlock 
+                        Grid.Column="6"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Text="{Binding Comment}" />
+                    
+                    <TextBlock 
+                        Grid.Column="7"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Text="{Binding Period}" />
+                </Grid>
+            </DataTemplate>
             <DataTemplate x:Key="AccountRowTemplate" DataType="{x:Type models:AccountRow}">
                 <Grid>
                     <Grid.ColumnDefinitions>

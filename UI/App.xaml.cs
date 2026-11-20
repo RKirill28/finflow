@@ -34,6 +34,7 @@ public partial class App : Application
             services.AddDbContextFactory<AppDbContext>(options => options.UseNpgsql(connectionString));
 
             services.AddTransient<IAccountService, AccountService>();
+            services.AddTransient<IBudgetService, BudgetService>();
             services.AddTransient<ICardTypeService, CardTypeService>();
             services.AddTransient<ITransactionService, TransactionService>();
             services.AddTransient<ICategoryService, CategoryService>();

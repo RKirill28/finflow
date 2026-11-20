@@ -8,5 +8,5 @@ public record BudgetRow(
     string LimitText,
     double ProgressPercentage,
     string Comment,
-    BudgetPeriod Period,
+    string Period,
     BudgetStatus Status);

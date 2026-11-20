@@ -11,7 +11,7 @@ public static class BudgetProgressMapper
 
         if (budget.Limit <= 0)
             throw new ArgumentOutOfRangeException(nameof(budget.Limit));
-            
+
         decimal percentage = (budget.Spent / budget.Limit) * 100;
         string left = Math.Abs(budget.Limit - budget.Spent).ToString("N2", CultureInfo.InvariantCulture) + " ₽";
 
@@ -27,16 +27,25 @@ public static class BudgetProgressMapper
             comment = "Осталось " + left;
             status = BudgetStatus.Warning;
         }
-        else if (percentage == 100)
+        else if
+            (budget.Spent ==
+             budget.Limit) // тут сравниваю деньги потомучто decimal может быть не ровно 100, бывают проблемы с округлением
         {
             comment = "Лимит исчерпан";
             status = BudgetStatus.Exceeded;
         }
-        else 
+        else
         {
             comment = "Лимит превышен на " + left;
             status = BudgetStatus.Exceeded;
         }
+
+        string periodText = budget.Period switch
+        {
+            BudgetPeriod.Week => "Неделя",
+            BudgetPeriod.Month => "Месяц",
+            BudgetPeriod.Year => "Год",
+        };
 
         return new BudgetRow(
             budget.Id,
@@ -44,9 +53,9 @@ public static class BudgetProgressMapper
             budget.AccountName,
             budget.CategoryName,
             limitText,
-            (double)percentage,
+            Math.Round(Math.Min(100.0, (double)percentage), 2), // округлить чтобы не было длинных дробей
             comment,
-            budget.Period,
+            periodText,
             status
         );
     }

@@ -23,7 +23,8 @@ public class AppDbContext : DbContext
         base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Category>()
             .ToTable(t => t.HasCheckConstraint("CK_ColorHexConstraint", "Color ~* '^#[a-f0-9]{6}$'"));
-        modelBuilder.Entity<Budget>().HasIndex(b => new { b.CategoryId, b.AccountId, b.Period }); // составной уникальный индекс
+        modelBuilder.Entity<Budget>().HasIndex(b => new { b.CategoryId, b.AccountId, b.Period }).IsUnique().AreNullsDistinct(); // составной уникальный индекс
             // который привязывается на три поля
+            // AreNullsDistinct это чтобы учитывались null
     }
 }
