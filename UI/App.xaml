@@ -13,61 +13,65 @@
             <DataTemplate x:Key="BudgetRowTemplate" DataType="{x:Type models:BudgetRow}">
                 <Grid>
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="3*" />
                         <ColumnDefinition Width="1*" />
                         <ColumnDefinition Width="2*" />
                         <ColumnDefinition Width="3*" />
-                        <ColumnDefinition Width="2*" />
-                        <ColumnDefinition Width="2*" />
                         <ColumnDefinition Width="1*" />
-                        <ColumnDefinition Width="3*" />
-                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="1.5*" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock 
+                    <TextBlock
+                        Grid.Column="0"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Center"
-                        Text="{Binding Id}" />
-                    
-                    <TextBlock 
+                        Text="{Binding Name}" />
+
+                    <TextBlock
                         Grid.Column="1"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        Text="{Binding Name}" />
-                    
-                    <TextBlock 
+                        Text="{Binding AccountName}" />
+
+                    <TextBlock
                         Grid.Column="2"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        Text="{Binding AccountName}" />
-                    
-                    <TextBlock 
+                        Text="{Binding CategoryName}" />
+
+                    <TextBlock
                         Grid.Column="3"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        Text="{Binding CategoryName}" />
-                    
-                    <TextBlock 
+                        Text="{Binding LimitText}" />
+
+                    <TextBlock
                         Grid.Column="4"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        Text="{Binding LimitText}" />
-                    
-                    <TextBlock 
+                        Text="{Binding Progress}" />
+
+                    <TextBlock
                         Grid.Column="5"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        Text="{Binding ProgressPercentage}" />
-                    
-                    <TextBlock 
-                        Grid.Column="6"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Text="{Binding Comment}" />
-                    
-                    <TextBlock 
-                        Grid.Column="7"
-                        HorizontalAlignment="Right"
-                        VerticalAlignment="Center"
                         Text="{Binding Period}" />
+
+                    <StackPanel Grid.Column="6"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                        <controls:IconButton
+                            IconData="M5 20a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8h2V6h-4V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H3v2h2zM9 4h6v2H9zM8 8h9v12H7V8z M9 10h2v8H9zm4 0h2v8h-2z"
+                            IconMargin="0"
+                            Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}}"
+                            CommandParameter="{Binding Id}"/>
+                        <controls:IconButton
+                            IconData="M4 21a1 1 0 0 0 .24 0l4-1a1 1 0 0 0 .47-.26L21 7.41a2 2 0 0 0 0-2.82L19.42 3a2 2 0 0 0-2.83 0L4.3 15.29a1.06 1.06 0 0 0-.27.47l-1 4A1 1 0 0 0 3.76 21 1 1 0 0 0 4 21zM18 4.41 19.59 6 18 7.59 16.42 6zM5.91 16.51 15 7.41 16.59 9l-9.1 9.1-2.11.52z"
+                            IconMargin="0"
+                            Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}}"
+                            CommandParameter="{Binding Id}" />
+                    </StackPanel>
                 </Grid>
             </DataTemplate>
             <DataTemplate x:Key="AccountRowTemplate" DataType="{x:Type models:AccountRow}">
@@ -110,27 +114,24 @@
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Center">
                         <controls:IconButton
-                            IconData="m16 2.012 3 3L16.713 7.3l-3-3zM4 14v3h3l8.299-8.287-3-3zm0 6h16v2H4z"
+                            IconData="M4 21a1 1 0 0 0 .24 0l4-1a1 1 0 0 0 .47-.26L21 7.41a2 2 0 0 0 0-2.82L19.42 3a2 2 0 0 0-2.83 0L4.3 15.29a1.06 1.06 0 0 0-.27.47l-1 4A1 1 0 0 0 3.76 21 1 1 0 0 0 4 21zM18 4.41 19.59 6 18 7.59 16.42 6zM5.91 16.51 15 7.41 16.59 9l-9.1 9.1-2.11.52z"
                             IconMargin="0"
-                            Foreground="{DynamicResource InfoBrush}"
                             Command="{Binding DataContext.EditAccountCommand, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}}"
                             CommandParameter="{Binding Id}"
                             Margin="0 0 2 0" />
                         <controls:IconButton
                             x:Name="UnarchiveBtn"
-                            IconData="m21.706 5.292-2.999-2.999A.996.996 0 0 0 18 2H6a.996.996 0 0 0-.707.293L2.294 5.292A.994.994 0 0 0 2 6v13c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6a.994.994 0 0 0-.294-.708zM6.414 4h11.172l1 1H5.414l1-1zM14 14v3h-4v-3H7l5-5 5 5h-3z"
+                            IconData="m21.706 5.292-2.999-2.999A.996.996 0 0 0 18 2H6a.996.996 0 0 0-.707.293L2.294 5.292A.994.994 0 0 0 2 6v13c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6a.994.994 0 0 0-.294-.708zM6.414 4h11.172l1 1H5.414l1-1zM4 19V7h16l.002 12H4z M7 14h3v3h4v-3h3l-5-5z"
                             IconMargin="0"
                             Margin="0 0 2 0"
                             Command="{Binding DataContext.UnarchiveCommand, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}}"
-                            Foreground="{DynamicResource SuccessBrush}"
                             CommandParameter="{Binding Id}" />
                         <controls:IconButton
                             x:Name="ArchiveBtn"
-                            IconData="m21.706 5.292-2.999-2.999A.996.996 0 0 0 18 2H6a.997.997 0 0 0-.707.293L2.294 5.292A.996.996 0 0 0 2 6v13c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6a.994.994 0 0 0-.294-.708zM6.414 4h11.172l1 1H5.414l1-1zM12 18l-5-5h3v-3h4v3h3l-5 5z"
+                            IconData="m21.706 5.292-2.999-2.999A.996.996 0 0 0 18 2H6a.996.996 0 0 0-.707.293L2.294 5.292A.994.994 0 0 0 2 6v13c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6a.994.994 0 0 0-.294-.708zM6.414 4h11.172l1 1H5.414l1-1zM4 19V7h16l.002 12H4z M14 9h-4v3H7l5 5 5-5h-3z"
                             IconMargin="0"
                             Margin="0 0 0 0"
                             Command="{Binding DataContext.ArchiveCommand, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}}"
-                            Foreground="{DynamicResource ErrorBrush}"
                             CommandParameter="{Binding Id}" />
                     </StackPanel>
                 </Grid>

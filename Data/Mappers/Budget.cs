@@ -7,36 +7,36 @@ public static class BudgetProgressMapper
 {
     public static BudgetRow ToRow(this BudgetProgress budget)
     {
-        string limitText = budget.Limit.ToString("N2", CultureInfo.InvariantCulture) + " ₽";
+        string limitText = budget.Limit.ToString("N2", CultureInfo.InvariantCulture) + "₽";
 
         if (budget.Limit <= 0)
             throw new ArgumentOutOfRangeException(nameof(budget.Limit));
 
         decimal percentage = (budget.Spent / budget.Limit) * 100;
-        string left = Math.Abs(budget.Limit - budget.Spent).ToString("N2", CultureInfo.InvariantCulture) + " ₽";
+        string left = Math.Abs(budget.Limit - budget.Spent).ToString("N2", CultureInfo.InvariantCulture) + "₽";
 
         string comment;
         BudgetStatus status;
         if (percentage < 70)
         {
-            comment = "Осталось " + left;
+            comment = "Ост. " + left;
             status = BudgetStatus.Normal;
         }
         else if (percentage >= 70 && percentage < 100)
         {
-            comment = "Осталось " + left;
+            comment = "Ост. " + left;
             status = BudgetStatus.Warning;
         }
         else if
             (budget.Spent ==
              budget.Limit) // тут сравниваю деньги потомучто decimal может быть не ровно 100, бывают проблемы с округлением
         {
-            comment = "Лимит исчерпан";
+            comment = "Исч.";
             status = BudgetStatus.Exceeded;
         }
         else
         {
-            comment = "Лимит превышен на " + left;
+            comment = "Прев. на " + left;
             status = BudgetStatus.Exceeded;
         }
 
@@ -53,8 +53,7 @@ public static class BudgetProgressMapper
             budget.AccountName,
             budget.CategoryName,
             limitText,
-            Math.Round(Math.Min(100.0, (double)percentage), 2), // округлить чтобы не было длинных дробей
-            comment,
+            comment + " (" + Math.Round(Math.Min(100.0, (double)percentage), 2).ToString() + "%" + ")", // округлить чтобы не было длинных дробей
             periodText,
             status
         );

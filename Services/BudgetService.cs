@@ -87,11 +87,11 @@ public class BudgetService : IBudgetService
     public async Task CreateBudgetAsync(Budget budget, CancellationToken cancellationToken = default)
     {
         await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
-        
+
         budget.Name = budget.Name.Trim();
         if (string.IsNullOrEmpty(budget.Name))
             throw new BudgetServiceException("Имя пустое");
-        
+
         if (budget.Name.Length > 30)
             throw new BudgetServiceException("Имя должно быть не больше 30 символов");
 
@@ -132,8 +132,49 @@ public class BudgetService : IBudgetService
         await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
         var budget = await context.Budgets.Where(x => x.Id == budgetId).FirstOrDefaultAsync(cancellationToken);
         if (budget == null)
-            throw new BudgetServiceException("Бюджет, который пытаетесь удалить не существует");
+            throw new BudgetServiceException("Бюджета, который вы пытаетесь удалить, не существует");
         context.Budgets.Remove(budget);
+        await context.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task<Budget?> GetBudgetById(int budgetId, CancellationToken cancellationToken = default)
+    {
+        await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
+        return await context.Budgets.Where(x => x.Id == budgetId).FirstOrDefaultAsync(cancellationToken);
+    }
+
+    public async Task UpdateBudgetAsync(int budgetId, string name, int? accountId, int categoryId, BudgetPeriod period,
+        decimal limit
+        ,CancellationToken cancellationToken = default)
+    {
+        await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
+        if (string.IsNullOrEmpty(name))
+            throw new BudgetServiceException("Необходимо название для изменения");
+
+        if (limit <= 0)
+            throw new BudgetServiceException("Лимит должен быть больше и не равен нулю");
+
+        var budget = await context.Budgets.Where(x => x.Id == budgetId).FirstOrDefaultAsync(cancellationToken);
+        if (budget is null)
+            throw new BudgetServiceException("Не удалось найти указанный бюджет для изменения");
+
+        if (accountId != null)
+        {
+            if (await context.Accounts.AnyAsync(x => x.Id == accountId, cancellationToken) == false)
+            {
+                throw new BudgetServiceException("Не удалось найти указанный счет для изменения бюджета");
+            }
+        }
+
+        if (await context.Categories.AnyAsync(x => x.Id == categoryId, cancellationToken) == false)
+            throw new BudgetServiceException("Не удалось найти указанную категорию для изменения бюджета");
+
+        budget.Name = name.Trim();
+        budget.Period = period;
+        budget.AccountId = accountId;
+        budget.Limit = limit;
+        budget.CategoryId = categoryId;
+
         await context.SaveChangesAsync(cancellationToken);
     }
 }

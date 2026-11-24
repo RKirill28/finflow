@@ -12,16 +12,20 @@
              d:DataContext="{d:DesignInstance Type=vm:BudgetsViewModel, IsDesignTimeCreatable=False}"
              d:DesignHeight="500" d:DesignWidth="700">
     <Grid>
-        <controls:IconButton 
-            IconMargin="0"
-            IconData="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"
-            Background="{DynamicResource SurfaceBrush}"
-            HorizontalAlignment="Left" />
+        <Grid>
+            <controls:IconButton 
+                IconData="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"
+                Background="{DynamicResource SurfaceBrush}"
+                Content="Создать новый бюджет"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Left" 
+                Command="{Binding GoToCreateBudgetCommand}"/>
+        </Grid>
         <controls:DefaultListBox 
+            Margin="0 45 0 0"
             ItemsSource="{Binding Budgets}" 
             ItemTemplate="{StaticResource BudgetRowTemplate}"
             Title="Список бюджетов"
-            EmptyText="Бюджетов нет"
-            Margin="0 40 0 0"/>
+            EmptyText="Бюджетов нет" />
     </Grid>
 </UserControl>

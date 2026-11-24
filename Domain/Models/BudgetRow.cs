@@ -6,7 +6,6 @@ public record BudgetRow(
     string? AccountName,
     string CategoryName,
     string LimitText,
-    double ProgressPercentage,
-    string Comment,
+    string Progress,
     string Period,
     BudgetStatus Status);

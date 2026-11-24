@@ -43,6 +43,9 @@
         <DataTemplate DataType="{x:Type vm:BudgetsViewModel}">
             <views:BudgetView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CreateBudgetViewModel}">
+            <views:CreateBudgetView />
+        </DataTemplate>
         
     </Window.Resources>
     
