@@ -109,7 +109,8 @@ public class AccountService : IAccountService
     public async Task<Account?> GetAccountByIdAsync(int id, CancellationToken cancellationToken = default)
     {
         await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
-        return await context.Accounts.Where(x => x.Id == id).AsNoTracking().FirstOrDefaultAsync(cancellationToken);
+        return await context.Accounts.Where(x => x.Id == id).Include(x => x.CardType).AsNoTracking()
+            .FirstOrDefaultAsync(cancellationToken);
     }
 
     public async Task UpdateAccountAsync(int id, string name, bool isPersonal, AccountType type, int? cardTypeId)
@@ -118,12 +119,12 @@ public class AccountService : IAccountService
         var account = await context.Accounts.Where(x => x.Id == id).FirstOrDefaultAsync();
         if (account is null)
             throw new AccountServiceException("Не удалось найти указанный счет для изменения");
-        
+
         account.Name = name.Trim();
         account.IsPersonal = isPersonal;
         account.Type = type;
         account.CardTypeId = cardTypeId;
-        
+
         await context.SaveChangesAsync();
     }
 }

@@ -30,7 +30,8 @@
 
             <controls:DefaultComboBox
                 ItemsSource="{Binding CardTypes}"
-                SelectedValue="{Binding SelectedCardType}"
+                SelectedValue="{Binding SelectedCardTypeId}"
+                SelectedValuePath="Id"
                 FontSize="15"
                 Cursor="Hand"
                 DisplayMemberPath="Name"

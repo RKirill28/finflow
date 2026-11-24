@@ -20,7 +20,7 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
     [ObservableProperty] private decimal _balance;
     [ObservableProperty] private bool _isPersonal = true;
     [ObservableProperty] private AccountType _selectedAccountType = AccountType.Cash;
-    [ObservableProperty] private CardType? _selectedCardType;
+    [ObservableProperty] private int? _selectedCardTypeId;
     [ObservableProperty] private bool _isCardTypeVisible;
     [ObservableProperty] private IReadOnlyList<CardType> _cardTypes = [];
 
@@ -78,7 +78,7 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
 
                 Name = acc.Name;
                 IsPersonal = acc.IsPersonal;
-                SelectedCardType = acc.CardType;
+                SelectedCardTypeId = acc.CardType?.Id;
                 SelectedAccountType = acc.Type;
             }
         }
@@ -103,7 +103,7 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
         }
 
         if ((SelectedAccountType == AccountType.Card || SelectedAccountType == AccountType.Credit) &&
-            SelectedCardType is null)
+            SelectedCardTypeId is null)
         {
             _notifications.ShowError("Тип карты обязателен!");
             return;
@@ -117,7 +117,7 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
                 Balance = Balance,
                 Type = SelectedAccountType,
                 IsPersonal = IsPersonal,
-                CardTypeId = IsCardTypeVisible ? SelectedCardType?.Id : null
+                CardTypeId = IsCardTypeVisible ? SelectedCardTypeId : null
             };
 
             await _accountService.CreateAccountAsync(account);
@@ -139,7 +139,7 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
         if (EditAccountId is not null)
         {
             await _accountService.UpdateAccountAsync(EditAccountId.Value, Name, IsPersonal, SelectedAccountType,
-                SelectedCardType?.Id);
+                SelectedCardTypeId);
             GoToBack();
         }
         else
