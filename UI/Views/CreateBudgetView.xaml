@@ -33,6 +33,7 @@
             <controls:DefaultComboBox 
                 ItemsSource="{Binding Categories}"
                 SelectedValue="{Binding SelectedCategoryId}"
+                DisplayMemberPath="Name"
                 FontSize="15"
                 Cursor="Hand"
                 Placeholder="Выберите категорию"
@@ -46,6 +47,7 @@
                 Cursor="Hand"
                 Placeholder="Выберите счет"
                 Margin="0 10 0 0" 
+                DisplayMemberPath="Name"
                 SelectedValuePath="Id" />
             <Grid HorizontalAlignment="Stretch"
                   Margin="0 10 0 0" 

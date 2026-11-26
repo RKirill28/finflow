@@ -1,9 +1,11 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using FinFlow.Data.Mappers;
 using FinFlow.Domain.Exceptions;
 using FinFlow.Domain.Models;
 using FinFlow.Services.Interfaces;
+using FinFlow.Services.Messages;
 using Microsoft.Extensions.Logging;
 
 namespace FinFlow.UI.ViewModels;
@@ -47,6 +49,7 @@ public partial class AccountsViewModel : ViewModelBase, IAsyncInitializable
         {
             await _accountService.SetArchivedAsync(accountId);
             await InitializeAsync();
+            WeakReferenceMessenger.Default.Send(new AccountsChangedMessage());
         }
         catch (AccountServiceException ex)
         {
@@ -67,6 +70,7 @@ public partial class AccountsViewModel : ViewModelBase, IAsyncInitializable
         {
             await _accountService.SetUnarchivedAsync(accountId);
             await InitializeAsync();
+            WeakReferenceMessenger.Default.Send(new AccountsChangedMessage());
         }
         catch (AccountServiceException ex)
         {
@@ -84,5 +88,11 @@ public partial class AccountsViewModel : ViewModelBase, IAsyncInitializable
     private void EditAccount(int accountId)
     {
         _navigationService.NavigateTo<CreateAccountViewModel>(vm => vm.EditAccountId = accountId);
+    }
+
+    [RelayCommand]
+    private void GoToCreateAccount()
+    {
+        _navigationService.NavigateTo<CreateAccountViewModel>();
     }
 }

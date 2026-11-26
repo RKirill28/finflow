@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FinFlow.Data.Mappers;
+using FinFlow.Domain.Exceptions;
 using FinFlow.Domain.Models;
 using FinFlow.Services.Interfaces;
 using Microsoft.Extensions.Logging;
@@ -56,7 +57,7 @@ public partial class BudgetsViewModel : ViewModelBase, IAsyncInitializable
             _notificationService.ShowSuccess("Успешно удалил");
             await InitializeAsync();
         }
-        catch (Exception e)
+        catch (BudgetServiceException e)
         {
             _notificationService.ShowError(e.Message);
         }

@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
+using FinFlow.Domain.Exceptions;
 using FinFlow.Domain.Models;
 using FinFlow.Services.Interfaces;
 using FinFlow.Services.Messages;
@@ -130,7 +131,7 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка при создании счета");
-            _notifications.ShowError("Какая-та ошибка помешала создать счет :(");
+            _notifications.ShowError(ex.Message);
         }
     }
 
@@ -138,9 +139,17 @@ public partial class CreateAccountViewModel : ViewModelBase, IAsyncInitializable
     {
         if (EditAccountId is not null)
         {
-            await _accountService.UpdateAccountAsync(EditAccountId.Value, Name, IsPersonal, SelectedAccountType,
-                SelectedCardTypeId);
-            GoToBack();
+            try
+            {
+                await _accountService.UpdateAccountAsync(EditAccountId.Value, Name, IsPersonal, SelectedAccountType,
+                    SelectedCardTypeId);
+                WeakReferenceMessenger.Default.Send(new AccountsChangedMessage());
+                GoToBack();
+            }
+            catch (AccountServiceException e)
+            {
+                _notifications.ShowError(e.Message);
+            } 
         }
         else
             throw new Exception("Не указан счет для изменения");

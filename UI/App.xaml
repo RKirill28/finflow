@@ -13,6 +13,7 @@
             <DataTemplate x:Key="BudgetRowTemplate" DataType="{x:Type models:BudgetRow}">
                 <Grid>
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="0.1*" />
                         <ColumnDefinition Width="2*" />
                         <ColumnDefinition Width="3*" />
                         <ColumnDefinition Width="1*" />
@@ -21,43 +22,48 @@
                         <ColumnDefinition Width="1*" />
                         <ColumnDefinition Width="1.5*" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock
-                        Grid.Column="0"
-                        HorizontalAlignment="Left"
-                        VerticalAlignment="Center"
-                        Text="{Binding Name}" />
-
+                    <Ellipse Width="5" Height="5" 
+                             HorizontalAlignment="Center"
+                             x:Name="Ellipse"
+                             VerticalAlignment="Center">
+                    </Ellipse>
                     <TextBlock
                         Grid.Column="1"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        Text="{Binding AccountName}" />
+                        Text="{Binding Name}" />
 
                     <TextBlock
                         Grid.Column="2"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        Text="{Binding CategoryName}" />
+                        Text="{Binding AccountName}" />
 
                     <TextBlock
                         Grid.Column="3"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        Text="{Binding LimitText}" />
+                        Text="{Binding CategoryName}" />
 
                     <TextBlock
                         Grid.Column="4"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        Text="{Binding Progress}" />
+                        Text="{Binding LimitText}" />
 
                     <TextBlock
                         Grid.Column="5"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
+                        Text="{Binding Progress}" />
+
+                    <TextBlock
+                        Grid.Column="6"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
                         Text="{Binding Period}" />
 
-                    <StackPanel Grid.Column="6"
+                    <StackPanel Grid.Column="7"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal">
@@ -65,7 +71,7 @@
                             IconData="M5 20a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8h2V6h-4V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H3v2h2zM9 4h6v2H9zM8 8h9v12H7V8z M9 10h2v8H9zm4 0h2v8h-2z"
                             IconMargin="0"
                             Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}}"
-                            CommandParameter="{Binding Id}"/>
+                            CommandParameter="{Binding Id}" />
                         <controls:IconButton
                             IconData="M4 21a1 1 0 0 0 .24 0l4-1a1 1 0 0 0 .47-.26L21 7.41a2 2 0 0 0 0-2.82L19.42 3a2 2 0 0 0-2.83 0L4.3 15.29a1.06 1.06 0 0 0-.27.47l-1 4A1 1 0 0 0 3.76 21 1 1 0 0 0 4 21zM18 4.41 19.59 6 18 7.59 16.42 6zM5.91 16.51 15 7.41 16.59 9l-9.1 9.1-2.11.52z"
                             IconMargin="0"
@@ -73,6 +79,19 @@
                             CommandParameter="{Binding Id}" />
                     </StackPanel>
                 </Grid>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Status}" Value="{x:Static models:BudgetStatus.Normal}">
+                        <Setter TargetName="Ellipse" Property="Fill" Value="{StaticResource InfoBrush}" />
+                    </DataTrigger>
+                                
+                    <DataTrigger Binding="{Binding Status}" Value="{x:Static models:BudgetStatus.Warning}">
+                        <Setter TargetName="Ellipse" Property="Fill" Value="{StaticResource WarningBrush}" />
+                    </DataTrigger>
+                                
+                    <DataTrigger Binding="{Binding Status}" Value="{x:Static models:BudgetStatus.Exceeded}">
+                        <Setter TargetName="Ellipse" Property="Fill" Value="{StaticResource ErrorBrush}" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
             </DataTemplate>
             <DataTemplate x:Key="AccountRowTemplate" DataType="{x:Type models:AccountRow}">
                 <Grid>

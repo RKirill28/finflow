@@ -49,7 +49,7 @@ public partial class NavigationService : ObservableObject, INavigationService
 
     public void NavigateTo<TViewModel>(Action<TViewModel>? configure) where TViewModel : ObservableObject
     {
-        NavigateTo(typeof(TViewModel), vm => configure((TViewModel)vm));
+        NavigateTo(typeof(TViewModel), vm => configure?.Invoke((TViewModel)vm));
     }
 
 // Обёртка, чтобы исключения из InitializeAsync не пропадали молча

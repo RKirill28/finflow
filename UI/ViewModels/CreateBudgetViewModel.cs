@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FinFlow.Domain.Exceptions;
 using FinFlow.Domain.Models;
 using FinFlow.Services.Interfaces;
 using Microsoft.Extensions.Logging;
@@ -29,7 +30,7 @@ public partial class CreateBudgetViewModel : ViewModelBase, IAsyncInitializable
     [ObservableProperty] private List<Account> _accounts = new();
     [ObservableProperty] private decimal _budgetLimit;
     [ObservableProperty] private string _name;
-    [ObservableProperty] private string _btnText;
+    [ObservableProperty] private string _btnText = "Создать бюджет";
 
     [ObservableProperty] private string _headerText = "Создание бюджета";
     [ObservableProperty] private bool _isEditBudget = false;
@@ -92,35 +93,42 @@ public partial class CreateBudgetViewModel : ViewModelBase, IAsyncInitializable
     [RelayCommand]
     private async Task CreateBudget()
     {
-        if (string.IsNullOrWhiteSpace(Name))
+        try
         {
-            _notificationService.ShowError("Необходимо указать название");
-            return;
-        }
+            if (string.IsNullOrWhiteSpace(Name))
+            {
+                _notificationService.ShowError("Необходимо указать название");
+                return;
+            }
 
-        if (BudgetLimit <= 0)
-        {
-            _notificationService.ShowError("Лимит должен быть меньше и не равен нулю");
-            return;
-        }
+            if (BudgetLimit <= 0)
+            {
+                _notificationService.ShowError("Лимит должен быть меньше и не равен нулю");
+                return;
+            }
 
-        if (SelectedCategoryId is null)
-        {
-            _notificationService.ShowError("Необходимо указать категорию");
-            return;
-        }
+            if (SelectedCategoryId is null)
+            {
+                _notificationService.ShowError("Необходимо указать категорию");
+                return;
+            }
 
-        var budget = new Budget()
+            var budget = new Budget()
+            {
+                Name = Name,
+                AccountId = SelectedSourceAccountId,
+                CategoryId = SelectedCategoryId!.Value,
+                Limit = BudgetLimit,
+                Period = SelectedPeriodOption.Value
+            };
+            await _budgetService.CreateBudgetAsync(budget);
+            _notificationService.ShowSuccess("Успешно создал бюджет");
+            GoToBack();
+        }
+        catch (BudgetServiceException e)
         {
-            Name = Name,
-            AccountId = SelectedSourceAccountId,
-            CategoryId = SelectedCategoryId!.Value,
-            Limit = BudgetLimit,
-            Period = SelectedPeriodOption.Value
-        };
-        await _budgetService.CreateBudgetAsync(budget);
-        _notificationService.ShowSuccess("Успешно создал бюджет");
-        GoToBack();
+            _notificationService.ShowError(e.Message);
+        }
     }
 
     [RelayCommand]
@@ -150,7 +158,7 @@ public partial class CreateBudgetViewModel : ViewModelBase, IAsyncInitializable
                 SelectedCategoryId!.Value, SelectedPeriodOption.Value, BudgetLimit);
             GoToBack();
         }
-        catch (Exception e)
+        catch (BudgetServiceException e)
         {
             _notificationService.ShowError(e.Message);
         }

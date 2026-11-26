@@ -12,10 +12,19 @@
              d:DataContext="{d:DesignInstance Type=vm:AccountsViewModel, IsDesignTimeCreatable=False}"
              d:DesignHeight="500" d:DesignWidth="700">
     <Grid>
+        <Grid>
+            <controls:IconButton 
+                IconData="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"
+                Background="{DynamicResource SurfaceBrush}"
+                Content="Создать новый счет"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Left" 
+                Command="{Binding GoToCreateAccountCommand}"/>
+        </Grid>
         <controls:DefaultListBox Title="Счета"
+                                 Margin="0 45 0 0"
                                  EmptyText="Счетов нету"
                                  ItemsSource="{Binding Accounts}"
-                                 ItemTemplate="{StaticResource AccountRowTemplate}"
-                                 Margin="0 0 0 0"/>
+                                 ItemTemplate="{StaticResource AccountRowTemplate}" />
     </Grid>
 </UserControl>

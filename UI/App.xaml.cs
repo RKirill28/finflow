@@ -24,8 +24,8 @@ public partial class App : Application
 
     public App()
     {
-        CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("en-US");
-        CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("en-US");
+        CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("ru-RU");
+        CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("ru-RU");
         _host = Host.CreateDefaultBuilder().ConfigureServices((context, services) =>
         {
             string connectionString = context.Configuration.GetConnectionString("DefaultConnection")
