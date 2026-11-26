@@ -37,30 +37,35 @@
                         Grid.Column="2"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
+                        TextWrapping="Wrap"
                         Text="{Binding AccountName}" />
 
                     <TextBlock
                         Grid.Column="3"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
+                        TextWrapping="Wrap"
                         Text="{Binding CategoryName}" />
 
                     <TextBlock
                         Grid.Column="4"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
+                        TextWrapping="Wrap"
                         Text="{Binding LimitText}" />
 
                     <TextBlock
                         Grid.Column="5"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
+                        TextWrapping="Wrap"
                         Text="{Binding Progress}" />
 
                     <TextBlock
                         Grid.Column="6"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
+                        TextWrapping="Wrap"
                         Text="{Binding Period}" />
 
                     <StackPanel Grid.Column="7"
