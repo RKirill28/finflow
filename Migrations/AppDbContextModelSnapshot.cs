@@ -105,13 +105,38 @@ namespace FinFlow.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("BorderHexColor")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("StartHexColor")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("StopHexColor")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("TextHexColor")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
 
-                    b.ToTable("CardTypes");
+                    b.ToTable("CardTypes", t =>
+                        {
+                            t.HasCheckConstraint("CK_BorderColorHexConstraint", "BorderHexColor ~* '^#[a-f0-9]{6}$'");
+
+                            t.HasCheckConstraint("CK_StartHexColorHexConstraint", "StartHexColor ~* '^#[a-f0-9]{6}$'");
+
+                            t.HasCheckConstraint("CK_StopHexColorHexConstraint", "StopHexColor ~* '^#[a-f0-9]{6}$'");
+
+                            t.HasCheckConstraint("CK_TextColorHexConstraint", "TextHexColor ~* '^#[a-f0-9]{6}$'");
+                        });
                 });
 
             modelBuilder.Entity("FinFlow.Domain.Models.Category", b =>

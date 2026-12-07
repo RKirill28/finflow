@@ -40,7 +40,8 @@ public class AccountService : IAccountService
         CancellationToken cancellationToken = default)
     {
         await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
-        return await context.Accounts.Where(a => a.Type == type && a.IsArchived == false).AsNoTracking()
+        return await context.Accounts.Include(x => x.CardType).Where(a => a.Type == type && a.IsArchived == false)
+            .AsNoTracking()
             .ToListAsync(cancellationToken);
     }
 
@@ -77,16 +78,16 @@ public class AccountService : IAccountService
     {
         if (string.IsNullOrWhiteSpace(account.Name))
             throw new AccountServiceException("Необходимо указать название счета");
-        
+
         if ((account.Type == AccountType.Card || account.Type == AccountType.Credit) && account.CardTypeId == null)
             throw new AccountServiceException("Нельзя создать счет с карточным типом и без типа карты");
-        
+
         await using var context = await _contextFactory.CreateDbContextAsync();
 
         if (account.Type == AccountType.Cash || account.Type == AccountType.Investment)
         {
             if (await context.Accounts.AnyAsync(x =>
-                    x.Type == account.Type  && x.IsArchived == false))
+                    x.Type == account.Type && x.IsArchived == false))
                 throw new AccountServiceException(
                     "Инвестиционный счет или с наличными уже существует, нельзя создать таких два");
         }
@@ -143,7 +144,7 @@ public class AccountService : IAccountService
     {
         if (string.IsNullOrWhiteSpace(name))
             throw new AccountServiceException("Необходимо указать название счета");
-        
+
         if ((type == AccountType.Card || type == AccountType.Credit) && cardTypeId == null)
             throw new AccountServiceException("Нельзя создать счет с карточным типом и без типа карты");
 

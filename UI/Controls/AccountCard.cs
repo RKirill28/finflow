@@ -1,7 +1,9 @@
-﻿using System.Windows;
+﻿using System.Runtime.CompilerServices;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using Microsoft.EntityFrameworkCore.Query.Internal;
 
 namespace FinFlow.UI.Controls;
 
@@ -135,6 +137,54 @@ public class AccountCard : Control
     {
         get => (decimal)GetValue(AccountAmountProperty);
         set => SetValue(AccountAmountProperty, value);
+    }
+    
+    public static readonly DependencyProperty IconMarginProperty = DependencyProperty.Register(
+        nameof(IconMargin),
+        typeof(Thickness),
+        typeof(AccountCard),
+        new PropertyMetadata(new Thickness(0,0,0,0)));
+
+    public Thickness IconMargin
+    {
+        get => (Thickness)GetValue(IconMarginProperty); 
+        set => SetValue(IconMarginProperty, value);
+    }
+    
+    public static readonly DependencyProperty IconSizeProperty = DependencyProperty.Register(
+        nameof(IconSize),
+        typeof(double),
+        typeof(AccountCard),
+        new PropertyMetadata(16.0));
+
+    public double IconSize
+    {
+        get => (double)GetValue(IconSizeProperty);
+        set => SetValue(IconSizeProperty, value);
+    }
+    
+    public static readonly DependencyProperty IconPathProperty = DependencyProperty.Register(
+        nameof(IconPath),
+        typeof(Uri),
+        typeof(AccountCard),
+        new PropertyMetadata(null));
+    
+    public Uri? IconPath 
+    {
+        get => (Uri?)GetValue(IconPathProperty);
+        set => SetValue(IconPathProperty, value);
+    }
+
+    public static readonly DependencyProperty IconHorizontalAlignmentProperty = DependencyProperty.Register(
+        nameof(IconHorizontalAlignment),
+        typeof(HorizontalAlignment),
+        typeof(AccountCard),
+        new PropertyMetadata(null));
+
+    public HorizontalAlignment IconHorizontalAlignment
+    {
+        get => (HorizontalAlignment)GetValue(IconHorizontalAlignmentProperty);
+        set => SetValue(IconHorizontalAlignmentProperty, value);
     }
 
 }

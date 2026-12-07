@@ -4,5 +4,6 @@ public record TransactionRow(
     string Title,
     string Subtitle,
     string AmountText,
+    string? Description,
     string Type,
-    DateTime Date);
+    string Date);

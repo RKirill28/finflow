@@ -33,43 +33,106 @@
                     <ColumnDefinition />
                 </Grid.ColumnDefinitions>
 
-                <Border Grid.ColumnSpan="3" Background="#fff" Height="100" CornerRadius="12" VerticalAlignment="Top" />
+                <Border Grid.ColumnSpan="3" Background="#fff" Height="70" CornerRadius="12" VerticalAlignment="Top">
+                    <!--
+                    <StackPanel 
+                        Orientation="Horizontal" HorizontalAlignment="Left" 
+                        VerticalAlignment="Top" Margin="15 0 0 0">
+                        <Path
+                            Data="M14 9h8v6h-8z M20 3H5C3.346 3 2 4.346 2 6v12c0 1.654 1.346 3 3 3h15c1.103 0 2-.897 2-2v-2h-8c-1.103 0-2-.897-2-2V9c0-1.103.897-2 2-2h8V5c0-1.103-.897-2-2-2z" 
+                            Fill="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"
+                            Margin="0 0 5 0"></Path>
+                        <TextBlock Text="{Binding TotalBalance, StringFormat='Общий баланс: {0:N2} ₽'}"
+                                   FontSize="25"
+                                   FontWeight="800"
+                                   VerticalAlignment="Center"
+                        />
+                    </StackPanel>
+                -->
+                </Border>
                 
                 <controls:AccountCard 
+                    Margin="0 5 0 0"
                     Grid.Column="0"
                     AccountAmount="{Binding SelectedAccount.Balance}"
                     AccountName="{Binding SelectedAccount.Name}"
                     ImageSource="pack://application:,,,/Assets/TBankCardBG.png"
-                    BalanceColor="White"
+                    BalanceColor="{Binding SelectedAccount.CardType.TextHexColor}"
+                    BorderThickness="1"
+                    BorderBrush="{Binding SelectedAccount.CardType.BorderHexColor}"
                     IsPlaceholder="{Binding HasCardAccount}"
                     AddAccountCommand="{Binding GoToCreateAccountCommand}"
                     SelectCommand="{Binding NextCardCommand}"
                     PlaceHolderButtonContent="Карта"
                     OnActionBtn="True"
-                    TitleColor="White"/>
+                    
+                    IconMargin="0 0 5 0"
+                    IconPath="pack://application:,,,/Assets/card.svg"
+                    IconSize="20"
+                    
+                    TitleColor="{Binding SelectedAccount.CardType.TextHexColor}">
+                    
+                    <controls:AccountCard.Background>
+                        <LinearGradientBrush StartPoint="0,0.8" EndPoint="1,0.1">
+                            <GradientStop Color="{Binding SelectedAccount.CardType.StartHexColor}" Offset="0" />
+                            <GradientStop Color="{Binding SelectedAccount.CardType.StartHexColor}" Offset="1" />
+                        </LinearGradientBrush>
+                    </controls:AccountCard.Background>
+                    
+                </controls:AccountCard>
 
                 <controls:AccountCard 
+                    Margin="0 5 0 0"
                     Grid.Column="1"
                     AccountAmount="{Binding CashAccount.Balance}"
                     AccountName="{Binding CashAccount.Name}"
                     ImageSource="pack://application:,,,/Assets/BorderCashBG.jpg"
-                    BalanceColor="Black"
+                    BalanceColor="{DynamicResource TextPrimaryBrush}"
+                    BorderThickness="0"
                     IsPlaceholder="{Binding HasCashAccount}"
                     PlaceHolderButtonContent="Наличные"
                     AddAccountCommand="{Binding GoToCreateAccountCommand}"
                     OnActionBtn="False"
-                    TitleColor="Black"/>
+                    
+                    IconMargin="0 0 5 0"
+                    IconPath="pack://application:,,,/Assets/Money.svg"
+                    IconSize="20"
+                    
+                    TitleColor="{DynamicResource TextPrimaryBrush}">
+                    <controls:AccountCard.Background>
+                        <LinearGradientBrush StartPoint="0,0.8" EndPoint="1,0.1">
+                            <GradientStop Color="#FFFFFF" Offset="0" />
+                            <GradientStop Color="#EAECEF" Offset="1" />
+                        </LinearGradientBrush>
+                    </controls:AccountCard.Background>
+                    
+                </controls:AccountCard>
                 
                 <controls:AccountCard 
+                    Margin="0 5 0 0"
                     Grid.Column="2"
                     AccountAmount="{Binding InvestAccount.Balance}"
+                    BorderThickness="0"
                     AccountName="{Binding InvestAccount.Name}"
                     ImageSource="pack://application:,,,/Assets/BorderInvestingBG.jpg"
-                    BalanceColor="Black"
+                    BalanceColor="{DynamicResource TextPrimaryBrush}"
                     IsPlaceholder="{Binding HasInvestAccount}"
                     AddAccountCommand="{Binding GoToCreateAccountCommand}"
                     PlaceHolderButtonContent="Инвестиционный счет"
-                    TitleColor="Black"/>
+                    
+                    IconMargin="0 0 5 0"
+                    IconPath="pack://application:,,,/Assets/ChartIncreasing.svg"
+                    IconSize="20"
+                    
+                    TitleColor="{DynamicResource TextPrimaryBrush}">
+                    
+                    <controls:AccountCard.Background>
+                        <LinearGradientBrush StartPoint="0,0.8" EndPoint="1,0.1">
+                            <GradientStop Color="#FFFFFF" Offset="0" />
+                            <GradientStop Color="#EAECEF" Offset="1" />
+                        </LinearGradientBrush>
+                    </controls:AccountCard.Background>
+                </controls:AccountCard>
             </Grid>
         </Grid>
         <Grid Grid.Row="1" Margin="0 20 0 0">
@@ -92,16 +155,13 @@
                                    FontWeight="500"
                                    VerticalAlignment="Center"/>
                     </StackPanel>
-                    <!--
                     <TextBlock 
                         Text="Расходов за последний месяц пока нету" 
-                        Visibility="{Binding HasExpenses, Converter={StaticResource BooleanToVisibilityConverter}}"
                         Foreground="{DynamicResource InfoBrush}"
                         FontSize="16"
                         HorizontalAlignment="Center"
-                        VerticalAlignment="Center" 
-                        />
-                        -->
+                        Visibility="{Binding NoHasExpenses, Converter={StaticResource BooleanToVisibilityConverter}}"
+                        VerticalAlignment="Center" />
                     
                     <Grid 
                         Margin="0 45 0 0">

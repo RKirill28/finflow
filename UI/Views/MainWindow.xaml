@@ -8,7 +8,7 @@
         xmlns:controls="clr-namespace:FinFlow.UI.Controls"
         xmlns:models="clr-namespace:FinFlow.Domain.Models"
         xmlns:views="clr-namespace:FinFlow.UI.Views"
-        xmlns:emoji="clr-namespace:Emoji.Wpf;assembly=Emoji.Wpf"
+        xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:notif="clr-namespace:FinFlow.Services.Notifications"
         mc:Ignorable="d"
@@ -58,7 +58,14 @@
         <!--Header-->
         <Grid Grid.Column="0" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Top">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
-                <emoji:TextBlock Name="logoText" Text="💰FinFlow"
+                
+                <svgc:SvgViewbox Source="pack://application:,,,/Assets/bag.svg"
+                                 Width="30" Height="30"
+                                 Stretch="Uniform"
+                                 Margin="0 0 0 0"
+                                 HorizontalAlignment="Left"
+                                 VerticalAlignment="Center" />
+                <TextBlock Name="logoText" Text="FinFlow"
                                  VerticalAlignment="Center" HorizontalAlignment="Left"
                                  FontWeight="Black" FontSize="25"
                                  Grid.Row="0" />

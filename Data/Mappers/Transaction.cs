@@ -38,8 +38,9 @@ public static class TransactionMapper
             transaction.Category is not null ? transaction.Category.Name : "Перевод",
             subtitle,
             amountText,
+            transaction.Description,
             typeText,
-            transaction.Date.ToLocalTime()
+            transaction.Date.ToLocalTime().ToString("dd.MM.yy HH:mm")
         );
     }
 

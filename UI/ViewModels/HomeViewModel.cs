@@ -31,7 +31,7 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
 
     [ObservableProperty] private Account? _cashAccount;
     [ObservableProperty] private Account? _investAccount;
-    [ObservableProperty] private Account? _selectedAccount;
+    [ObservableProperty] private Account _selectedAccount;
 
     [ObservableProperty] private bool _hasCashAccount;
     [ObservableProperty] private bool _hasInvestAccount;
@@ -39,11 +39,14 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
 
     [ObservableProperty] private ISeries[] _series = [];
     [ObservableProperty] private bool _hasExpenses;
+    [ObservableProperty] private bool _noHasExpenses;
 
     [ObservableProperty] private List<TransactionRow> _recentTransactions = new();
     [ObservableProperty] private bool _hasRecentTransactions;
 
     [ObservableProperty] private IReadOnlyList<ExpenseLegendItem> _legendItems = [];
+    
+    [ObservableProperty] private decimal _totalBalance;
 
     private INotificationService Notifications { get; }
 
@@ -74,6 +77,7 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
         IsLoading = true;
         try
         {
+            TotalBalance = await _accountService.GetTotalBalanceAsync();
             CashAccount = await _accountService.GetAccountByTypeAsync(AccountType.Cash);
             HasCashAccount = CashAccount is not null;
 
@@ -103,6 +107,7 @@ public partial class HomeViewModel : ViewModelBase, IAsyncInitializable
                 Fill = new SolidColorPaint(ParseColor(e.Color))
             }).ToArray();
             HasExpenses = Series.Length > 0;
+            NoHasExpenses = !HasExpenses;
 
             LegendItems = expensesSum.Select(e => new ExpenseLegendItem(e.Name, ToHex(ParseColor(e.Color)))).ToArray();
 

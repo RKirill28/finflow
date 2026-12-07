@@ -22,6 +22,7 @@
       <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.161" />
       <PackageReference Include="Npgsql" Version="10.0.3" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+      <PackageReference Include="SharpVectors.Wpf" Version="1.8.6" />
     </ItemGroup>
 
     <ItemGroup>
@@ -64,6 +65,22 @@
       <None Update="appsettings.json">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
+      <None Remove="Assets\Money.svg" />
+      <Resource Include="Assets\Money.svg">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Resource>
+      <None Remove="Assets\ChartIncreasing.svg" />
+      <Resource Include="Assets\chartincreasing.svg">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Resource>
+      <None Remove="Assets\card.svg" />
+      <Resource Include="Assets\card.svg">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Resource>
+      <None Remove="Assets\bag.svg" />
+      <Resource Include="Assets\bag.svg">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Resource>
     </ItemGroup>
 
     <ItemGroup>

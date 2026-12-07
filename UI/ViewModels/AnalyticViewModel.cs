@@ -102,6 +102,7 @@ public partial class AnalyticViewModel : ViewModelBase, IAsyncInitializable
         // Иначе график будет врать
         var byDay = DailyExpenses.ToDictionary(x => x.Day, x => x.Total);
         var days = Enumerable.Range(0, (today - from).Days + 1).Select(i => from.AddDays(i)).ToArray();
+
         CartesianChartSeries =
         [
             new LineSeries<double>()
