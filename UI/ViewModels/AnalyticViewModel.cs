@@ -32,6 +32,8 @@ public partial class AnalyticViewModel : ViewModelBase, IAsyncInitializable
     [ObservableProperty] private DiagramTypeOption _selectedDiagramTypeOption;
     [ObservableProperty] private AnalyticsPeriodOption _selectedPeriodOption;
     
+    [ObservableProperty] private IReadOnlyList<ExpenseLegendItem> _legendItems = [];
+    
     public IReadOnlyList<AnalyticsPeriodOption> PeriodOptions { get; } =
     [
         new AnalyticsPeriodOption(AnalyticsPeriod.Year, "Год"),
@@ -63,6 +65,7 @@ public partial class AnalyticViewModel : ViewModelBase, IAsyncInitializable
         try
         {
             await LoadDiagramsAsync();
+            
         }
         catch (Exception ex)
         {
@@ -95,6 +98,8 @@ public partial class AnalyticViewModel : ViewModelBase, IAsyncInitializable
             Fill = new SolidColorPaint(ParseColor(e.Color))
         }).ToArray();
         
+        LegendItems = CategoryExpenses.Select(e => new ExpenseLegendItem(e.Name, ToHex(ParseColor(e.Color)))).ToArray();
+        
         DailyExpenses = await _transactionService.GetExpensesByDay(fromUtc, toUtc);
             
         // Это кароче надо чтобы когда мы получали из него день через GetValueOrDefault, то если дня нет, то он вернет ноль
@@ -115,6 +120,8 @@ public partial class AnalyticViewModel : ViewModelBase, IAsyncInitializable
         ];
         XAxes = [new Axis { Labels = days.Select(d => d.ToString("dd.MM")).ToList() }];
     }
+    
+    private static string ToHex(SKColor c) => $"#{c.Red:X2}{c.Green:X2}{c.Blue:X2}";
     
     private static SKColor ParseColor(string hex) =>
         SKColor.TryParse(hex, out var color) ? color : SKColors.Gray;

@@ -19,6 +19,8 @@ public partial class MainViewModel : ViewModelBase, IAsyncInitializable, IRecipi
 
     [ObservableProperty] private ViewModelBase? _currentView;
     [ObservableProperty] private decimal _totalBalance;
+    [ObservableProperty] private bool _isDarkTheme;
+
 
     public MainViewModel(
         INavigationService navigationService,
@@ -112,5 +114,18 @@ public partial class MainViewModel : ViewModelBase, IAsyncInitializable, IRecipi
     private void GoToAccounts()
     {
         Navigation.NavigateTo<AccountsViewModel>();
+    }
+    
+    [RelayCommand]
+    private void ToggleTheme()
+    {
+        IsDarkTheme = !IsDarkTheme;
+
+        var source = IsDarkTheme
+            ? "pack://application:,,,/Themes/DarkColors.xaml"
+            : "pack://application:,,,/Themes/Colors.xaml";
+
+        var merged = System.Windows.Application.Current.Resources.MergedDictionaries;
+        merged[0] = new System.Windows.ResourceDictionary { Source = new Uri(source) };
     }
 }

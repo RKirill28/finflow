@@ -47,6 +47,7 @@
             <views:CreateBudgetView />
         </DataTemplate>
         
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
     </Window.Resources>
     
     <Grid Margin="10">
@@ -84,30 +85,27 @@
             <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
                 <controls:IconButton 
                     HorizontalAlignment="Right"
-                    Background="#fff"
+                    Background="{DynamicResource SurfaceBrush}"
                     IconSize="20"
-                    Command="{Binding ButtonDontWorkCommand}"
+                    Command="{Binding ToggleThemeCommand}"
                     IconMargin="0,0,0,0"
-                    Margin="0, 0, 10, 0"
-                    IconData="M12 11.807A9.002 9.002 0 0 1 10.049 2a9.942 9.942 0 0 0-5.12 2.735c-3.905 3.905-3.905 10.237 0 14.142 3.906 3.906 10.237 3.905 14.143 0a9.946 9.946 0 0 0 2.735-5.119A9.003 9.003 0 0 1 12 11.807z" />
+                    Margin="0, 0, 0, 0">
+                    <controls:IconButton.Style>
+                        <Style TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource {x:Type controls:IconButton}}">
+                            <Setter Property="IconData" Value="M12 11.807A9.002 9.002 0 0 1 10.049 2a9.942 9.942 0 0 0-5.12 2.735c-3.905 3.905-3.905 10.237 0 14.142 3.906 3.906 10.237 3.905 14.143 0a9.946 9.946 0 0 0 2.735-5.119A9.003 9.003 0 0 1 12 11.807z"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsDarkTheme}" Value="True">
+                                    <Setter Property="IconData" Value="M6.995 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007-2.246-5.007-5.007-5.007S6.995 9.239 6.995 12zM11 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2H2zm17 0h3v2h-3zM5.637 19.778l-1.414-1.414 2.121-2.121 1.414 1.414zM16.242 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.344 7.759 4.223 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z" />
+                                    <!--
+                            Visibility="{Binding NoHasExpenses, Converter={StaticResource BooleanToVisibilityConverter}}"
+                        -->
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </controls:IconButton.Style>
+                </controls:IconButton>
+                
             
-                <controls:IconButton 
-                    HorizontalAlignment="Right"
-                    Background="#fff"
-                    IconSize="20"
-                    Command="{Binding ButtonDontWorkCommand}"
-                    IconMargin="0,0,0,0"
-                    Margin="0, 0, 10, 0"
-                    IconData="m2.344 15.271 2 3.46a1 1 0 0 0 1.366.365l1.396-.806c.58.457 1.221.832 1.895 1.112V21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1.598a8.094 8.094 0 0 0 1.895-1.112l1.396.806c.477.275 1.091.11 1.366-.365l2-3.46a1.004 1.004 0 0 0-.365-1.366l-1.372-.793a7.683 7.683 0 0 0-.002-2.224l1.372-.793c.476-.275.641-.89.365-1.366l-2-3.46a1 1 0 0 0-1.366-.365l-1.396.806A8.034 8.034 0 0 0 15 4.598V3a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v1.598A8.094 8.094 0 0 0 7.105 5.71L5.71 4.904a.999.999 0 0 0-1.366.365l-2 3.46a1.004 1.004 0 0 0 .365 1.366l1.372.793a7.683 7.683 0 0 0 0 2.224l-1.372.793c-.476.275-.641.89-.365 1.366zM12 8c2.206 0 4 1.794 4 4s-1.794 4-4 4-4-1.794-4-4 1.794-4 4-4z" />
-        
-                <controls:IconButton 
-                    HorizontalAlignment="Right"
-                    FontWeight="Light"
-                    Background="#fff"
-                    Command="{Binding ButtonDontWorkCommand}"
-                    IconSize="20"
-                    IconMargin="0,0,0,0"
-                    IconData="M7.5 6.5C7.5 8.981 9.519 11 12 11s4.5-2.019 4.5-4.5S14.481 2 12 2 7.5 4.019 7.5 6.5zM20 21h1v-1c0-3.859-3.141-7-7-7h-4c-3.86 0-7 3.141-7 7v1h17z" />
             </StackPanel>
         </Grid>
         
@@ -127,8 +125,6 @@
                       HorizontalAlignment="Stretch"
                       Width="130">
                    <Grid.RowDefinitions>
-                       <RowDefinition />
-                       <RowDefinition />
                        <RowDefinition />
                        <RowDefinition />
                        <RowDefinition />
@@ -231,55 +227,8 @@
                            </Style>
                        </controls:IconButton.Style>
                    </controls:IconButton>
-                   
                    <controls:IconButton 
                        Grid.Row="4"
-                       HorizontalAlignment="Stretch"
-                       FontWeight="Light"
-                       Content="Настройки"
-                       Command="{Binding SelectHomeViewCommand}"
-                       Margin="0, 0, 0, 10"
-                       HorizontalContentAlignment="Left"
-                       IconSize="20"
-                       IconMargin="0,0,8,0"
-                       IconData="m2.344 15.271 2 3.46a1 1 0 0 0 1.366.365l1.396-.806c.58.457 1.221.832 1.895 1.112V21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1.598a8.094 8.094 0 0 0 1.895-1.112l1.396.806c.477.275 1.091.11 1.366-.365l2-3.46a1.004 1.004 0 0 0-.365-1.366l-1.372-.793a7.683 7.683 0 0 0-.002-2.224l1.372-.793c.476-.275.641-.89.365-1.366l-2-3.46a1 1 0 0 0-1.366-.365l-1.396.806A8.034 8.034 0 0 0 15 4.598V3a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v1.598A8.094 8.094 0 0 0 7.105 5.71L5.71 4.904a.999.999 0 0 0-1.366.365l-2 3.46a1.004 1.004 0 0 0 .365 1.366l1.372.793a7.683 7.683 0 0 0 0 2.224l-1.372.793c-.476.275-.641.89-.365 1.366zM12 8c2.206 0 4 1.794 4 4s-1.794 4-4 4-4-1.794-4-4 1.794-4 4-4z">
-                       <controls:IconButton.Style>
-                           <Style TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource {x:Type controls:IconButton}}">
-                               <Style.Triggers>
-                                   <DataTrigger Binding="{Binding ActiveTab}" Value="{x:Static models:NavigationTab.Settings}">
-                                       <Setter Property="IsActive" Value="True" />
-                                   </DataTrigger>
-                               </Style.Triggers>
-                           </Style>
-                       </controls:IconButton.Style>
-                   </controls:IconButton>
-                   
-                   <controls:IconButton 
-                       Grid.Row="5"
-                       HorizontalAlignment="Stretch"
-                       FontWeight="Light"
-                       Content="Счет"
-                       Command="{Binding GoToCreateAccountCommand}"
-                       CommandParameter="{x:Type vm:CreateAccountViewModel}"
-                       Margin="0, 0, 0, 10"
-                       HorizontalContentAlignment="Left"
-                       IconSize="20"
-                       IconMargin="0,0,8,0"
-                       IconData="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z">
-                       
-                       <controls:IconButton.Style>
-                           <Style TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource {x:Type controls:IconButton}}">
-                               <Style.Triggers>
-                                   <DataTrigger Binding="{Binding Navigation.CurrentViewType}" Value="{x:Type vm:CreateAccountViewModel}">
-                                       <Setter Property="IsActive" Value="True" />
-                                   </DataTrigger>
-                               </Style.Triggers>
-                           </Style>
-                       </controls:IconButton.Style>
-                   </controls:IconButton>
-                   
-                   <controls:IconButton 
-                       Grid.Row="6"
                        HorizontalAlignment="Stretch"
                        FontWeight="Light"
                        Content="Счета"

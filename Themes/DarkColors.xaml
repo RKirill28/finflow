@@ -16,6 +16,9 @@
 
     <Color x:Key="AccentHoverColor">#64B5F6</Color>
     <Color x:Key="AccentFocusColor">#42A5F5</Color>
+    
+    <Color x:Key="StartAccountCardColor">#2E333B</Color>
+    <Color x:Key="StopAccountCardColor">#1F2329</Color>
 
     <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}" />
     <SolidColorBrush x:Key="AccentFocusBrush" Color="{StaticResource AccentFocusColor}" />

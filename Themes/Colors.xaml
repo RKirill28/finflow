@@ -16,9 +16,14 @@
     
     <Color x:Key="OrangePrimaryColor">#FF8200</Color>
     
-    
     <Color x:Key="AccentHoverColor">#7EB4EA</Color>
     <Color x:Key="AccentFocusColor">#569DE5</Color>
+    
+    <Color x:Key="StartAccountCardColor">#fff</Color>
+    <Color x:Key="StopAccountCardColor">#EAECEF</Color>
+    
+    <SolidColorBrush x:Key="StartAccountCardColorBrush" Color="{StaticResource StartAccountCardColor}" />
+    <SolidColorBrush x:Key="StopAccountCardColorBrush" Color="{StaticResource StopAccountCardColor}" />
 
     <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}" />
     <SolidColorBrush x:Key="AccentFocusBrush" Color="{StaticResource AccentFocusColor}" />
