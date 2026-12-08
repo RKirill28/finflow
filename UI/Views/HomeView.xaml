@@ -140,7 +140,17 @@
                 <ColumnDefinition Width="1.5*"/>
                 <ColumnDefinition Width="1*"/>
             </Grid.ColumnDefinitions>
-            <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}" CornerRadius="12" Margin="0 0 10 0">
+            <Border Grid.Column="0"  CornerRadius="12" Margin="0 0 10 0">
+                <!--
+                Background="{DynamicResource SurfaceBrush}"
+                -->
+                
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0.8" EndPoint="1,0.1">
+                        <GradientStop Color="{DynamicResource StartAccountCardColor}" Offset="0" />
+                        <GradientStop Color="{DynamicResource StopAccountCardColor}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
                 <Grid>
                     <StackPanel 
                         Orientation="Horizontal" 
@@ -171,7 +181,7 @@
                         </Grid.ColumnDefinitions>
                         
                         <lvc:PieChart 
-                            Background="{DynamicResource SurfaceBrush}"
+                            Background="Transparent"
                             VerticalAlignment="Center" 
                             Height="200" 
                             LegendPosition="Hidden"
@@ -202,7 +212,13 @@
                     </Grid>
                 </Grid>
             </Border>
-            <Border Grid.Column="1" Background="{DynamicResource SurfaceBrush}" CornerRadius="12" Margin="10 0 0 0">
+            <Border Grid.Column="1"  CornerRadius="12" Margin="10 0 0 0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0.8" EndPoint="1,0.1">
+                        <GradientStop Color="{DynamicResource StartAccountCardColor}" Offset="0" />
+                        <GradientStop Color="{DynamicResource StopAccountCardColor}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
                 <Grid Margin="10">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left">
                         <Image Source="pack://application:,,,/Assets/Stopwatch.png" Width="20" VerticalAlignment="Center"
@@ -214,6 +230,7 @@
                     </StackPanel>
                     <controls:DefaultListBox 
                         Title=""
+                        Background="Transparent"
                         Padding="0"
                         Margin="0 50 0 0"
                         EmptyText="Операций пока нету"

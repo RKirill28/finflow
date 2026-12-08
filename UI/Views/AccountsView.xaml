@@ -25,6 +25,15 @@
                                  Margin="0 45 0 0"
                                  EmptyText="Счетов нету"
                                  ItemsSource="{Binding Accounts}"
-                                 ItemTemplate="{StaticResource AccountRowTemplate}" />
+                                 ItemTemplate="{StaticResource AccountRowTemplate}">
+            
+            <controls:DefaultListBox.Background>
+                <LinearGradientBrush StartPoint="0,0.8" EndPoint="1,0.1">
+                    <GradientStop Color="{DynamicResource StartAccountCardColor}" Offset="0" />
+                    <GradientStop Color="{DynamicResource StopAccountCardColor}" Offset="1" />
+                </LinearGradientBrush>
+            </controls:DefaultListBox.Background>
+        </controls:DefaultListBox>
+        
     </Grid>
 </UserControl>

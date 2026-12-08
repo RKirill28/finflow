@@ -36,7 +36,15 @@
                                  EmptyText="Операции не найдены"
                                  ItemsSource="{Binding Transactions}"
                                  ItemTemplate="{StaticResource TransactionRowTemplate}"
-                                 Margin="0 40 0 0"/>
+                                 Margin="0 40 0 0">
+            
+            <controls:DefaultListBox.Background>
+                <LinearGradientBrush StartPoint="0,0.8" EndPoint="1,0.1">
+                    <GradientStop Color="{DynamicResource StartAccountCardColor}" Offset="0" />
+                    <GradientStop Color="{DynamicResource StopAccountCardColor}" Offset="1" />
+                </LinearGradientBrush>
+            </controls:DefaultListBox.Background>
+        </controls:DefaultListBox>
         <!--
         <TextBlock Text="Страница транзакций" Foreground="Black" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         -->

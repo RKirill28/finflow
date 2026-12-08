@@ -26,6 +26,13 @@
             ItemsSource="{Binding Budgets}" 
             ItemTemplate="{StaticResource BudgetRowTemplate}"
             Title="Список бюджетов"
-            EmptyText="Бюджетов нет" />
+            EmptyText="Бюджетов нет">
+            <controls:DefaultListBox.Background>
+                <LinearGradientBrush StartPoint="0,0.8" EndPoint="1,0.1">
+                    <GradientStop Color="{DynamicResource StartAccountCardColor}" Offset="0" />
+                    <GradientStop Color="{DynamicResource StopAccountCardColor}" Offset="1" />
+                </LinearGradientBrush>
+            </controls:DefaultListBox.Background>
+        </controls:DefaultListBox>
     </Grid>
 </UserControl>
